@@ -1,0 +1,137 @@
+.compound-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.compound-hero {
+  padding: 28px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 28px;
+}
+
+.compound-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.compound-hero h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.compound-alt {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.compound-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.compound-facts a {
+  color: var(--color-primary);
+}
+
+.compound-section {
+  margin-top: 20px;
+}
+
+.compound-section h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.note-tag {
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  border-radius: 999px;
+}
+
+.note-tag.taste {
+  text-transform: capitalize;
+  color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
+.compound-ingredients .section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.compound-ingredients h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.section-count {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.category-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.breakdown-item {
+  padding: 3px 9px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  border-left: 3px solid var(--category-color);
+  background: var(--color-bg-elevated);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.compound-ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .compound-page {
+    padding: 24px 16px;
+  }
+
+  .compound-hero {
+    padding: 20px;
+  }
+
+  .compound-ingredient-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

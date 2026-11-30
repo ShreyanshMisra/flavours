@@ -8,15 +8,33 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext(null);
 
+// Storage can throw (private browsing, blocked site data), so the theme
+// preference is best-effort: the page must render either way.
+function readSavedTheme() {
+  try {
+    return window.localStorage.getItem('theme');
+  } catch {
+    return null;
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    window.localStorage.setItem('theme', theme);
+  } catch {
+    // Not persisted; the toggle still works for this visit
+  }
+}
+
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('theme');
-    if (saved) return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const saved = readSavedTheme();
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
 
   useEffect(() => {
-    localStorage.setItem('theme', theme);
+    saveTheme(theme);
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
@@ -31,6 +49,7 @@ export function ThemeProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- the hook belongs with its provider
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {

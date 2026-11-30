@@ -1,1 +1,1 @@
-# Flavor Pairing API
+# Flavour Pairing API

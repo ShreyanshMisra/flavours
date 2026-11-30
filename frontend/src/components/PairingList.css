@@ -77,8 +77,8 @@
 }
 
 .pairing-score.moderate {
-  background: rgba(201, 42, 42, 0.15);
-  color: var(--color-error);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
 }
 
 .pairing-compounds {

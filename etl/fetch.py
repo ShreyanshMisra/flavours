@@ -6,10 +6,11 @@ Output: data/raw/ingredients.json and data/raw/compounds/{ingredient_id}.json
 """
 
 import json
-import time
 import logging
+import time
 from pathlib import Path
-from typing import Optional
+from typing import Any
+
 import requests
 
 # Configure logging
@@ -34,7 +35,7 @@ def ensure_directories():
     COMPOUNDS_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def fetch_with_retry(url: str, max_retries: int = 3, timeout: int = 30) -> Optional[dict]:
+def fetch_with_retry(url: str, max_retries: int = 3, timeout: int = 30) -> dict | None:
     """Fetch URL with retry logic."""
     for attempt in range(max_retries):
         try:
@@ -106,7 +107,7 @@ def fetch_all_entities(max_id: int = 1000) -> list:
     return entities
 
 
-def fetch_entity_details(entity_id: int) -> Optional[dict]:
+def fetch_entity_details(entity_id: int) -> dict | None:
     """
     Fetch detailed information for a specific entity including its molecules.
 
@@ -121,7 +122,7 @@ def fetch_entity_details(entity_id: int) -> Optional[dict]:
     return fetch_with_retry(url)
 
 
-def fetch_molecule_details(pubchem_id: int) -> Optional[dict]:
+def fetch_molecule_details(pubchem_id: int) -> dict | None:
     """
     Fetch details for a specific molecule/compound.
 
@@ -147,22 +148,22 @@ def fetch_all_molecules() -> list:
     return []
 
 
-def save_json(data: any, filepath: Path):
+def save_json(data: Any, filepath: Path):
     """Save data to JSON file."""
     with open(filepath, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     logger.debug(f"Saved: {filepath}")
 
 
-def load_json(filepath: Path) -> Optional[any]:
+def load_json(filepath: Path) -> Any | None:
     """Load data from JSON file if it exists."""
     if filepath.exists():
-        with open(filepath, 'r', encoding='utf-8') as f:
+        with open(filepath, encoding='utf-8') as f:
             return json.load(f)
     return None
 
 
-def fetch_and_save_all(skip_existing: bool = True, limit: Optional[int] = None, max_id: int = 1000):
+def fetch_and_save_all(skip_existing: bool = True, limit: int | None = None, max_id: int = 1000):
     """
     Fetch all data from FlavorDB and save to disk.
 

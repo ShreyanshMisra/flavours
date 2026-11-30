@@ -7,6 +7,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSearch } from '../hooks/useApi';
+import { getCategoryLabel } from '../utils/categories';
 import './SearchBar.css';
 
 export function SearchBar({ onSelect, placeholder = "Search ingredients..." }) {
@@ -63,9 +64,8 @@ export function SearchBar({ onSelect, placeholder = "Search ingredients..." }) {
         break;
       case 'Enter':
         e.preventDefault();
-        if (selectedIndex >= 0) {
-          handleSelect(results[selectedIndex]);
-        }
+        // Enter with nothing highlighted takes the top result
+        handleSelect(results[selectedIndex >= 0 ? selectedIndex : 0]);
         break;
       case 'Escape':
         setIsOpen(false);
@@ -98,7 +98,7 @@ export function SearchBar({ onSelect, placeholder = "Search ingredients..." }) {
               onMouseEnter={() => setSelectedIndex(index)}
             >
               <span className="result-name">{ingredient.name}</span>
-              <span className="result-category">{ingredient.category}</span>
+              <span className="result-category">{getCategoryLabel(ingredient.category)}</span>
             </li>
           ))}
         </ul>

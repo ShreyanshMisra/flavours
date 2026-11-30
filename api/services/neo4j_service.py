@@ -1,47 +1,54 @@
 """
 Neo4j Database Service
 
-Handles connection pooling and query execution for the API.
+Owns the Neo4j driver. Connection timeouts are deliberately tight: when Aura
+is paused or unreachable we would rather fail in a few seconds and let
+services/datastore.py serve the in-memory snapshot than leave a visitor
+waiting on a socket.
 """
 
 import os
+from collections.abc import Generator
 from contextlib import contextmanager
-from typing import Optional, Generator
-from neo4j import GraphDatabase, Driver, Session
+
 from dotenv import load_dotenv
+from neo4j import Driver, GraphDatabase, Session
 
 # Load environment variables
 load_dotenv()
 
-# Neo4j connection settings
+# Neo4j connection settings. With no password configured the API runs from
+# the bundled snapshot only (handy for local demos and CI).
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", None)
-if not NEO4J_PASSWORD:
-    raise ValueError("NEO4J_PASSWORD environment variable is required")
+
+CONNECTION_TIMEOUT = float(os.getenv("NEO4J_CONNECTION_TIMEOUT", "5"))
+ACQUISITION_TIMEOUT = float(os.getenv("NEO4J_ACQUISITION_TIMEOUT", "10"))
+# Bounds the driver's internal retry loop for managed transactions
+MAX_RETRY_TIME = float(os.getenv("NEO4J_MAX_RETRY_TIME", "5"))
+
+
+def neo4j_configured() -> bool:
+    return bool(NEO4J_PASSWORD)
 
 
 class Neo4jService:
-    """Singleton service for Neo4j database operations."""
-
-    _instance: Optional["Neo4jService"] = None
-    _driver: Optional[Driver] = None
-
-    def __new__(cls):
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-        return cls._instance
+    """Thin wrapper around a pooled Neo4j driver."""
 
     def __init__(self):
-        if self._driver is None:
-            self._driver = GraphDatabase.driver(
-                NEO4J_URI,
-                auth=(NEO4J_USER, NEO4J_PASSWORD),
-                max_connection_lifetime=3600,
-                max_connection_pool_size=50,
-                connection_acquisition_timeout=60,
-            )
+        if not NEO4J_PASSWORD:
+            raise ValueError("NEO4J_PASSWORD is not set")
+        self._driver: Driver | None = GraphDatabase.driver(
+            NEO4J_URI,
+            auth=(NEO4J_USER, NEO4J_PASSWORD),
+            max_connection_lifetime=3600,
+            max_connection_pool_size=50,
+            connection_timeout=CONNECTION_TIMEOUT,
+            connection_acquisition_timeout=ACQUISITION_TIMEOUT,
+            max_transaction_retry_time=MAX_RETRY_TIME,
+        )
 
     @property
     def driver(self) -> Driver:
@@ -53,9 +60,13 @@ class Neo4jService:
             self._driver = None
 
     def verify_connectivity(self) -> bool:
-        """Check if database is reachable."""
+        """Check that the database answers a real (cheap) read query.
+
+        A query, not just a handshake, so that the keep-warm ping counts as
+        activity and stops Aura Free from auto-pausing.
+        """
         try:
-            self._driver.verify_connectivity()
+            self.execute_single("MATCH (i:Ingredient) RETURN count(i) AS n")
             return True
         except Exception:
             return False
@@ -81,7 +92,7 @@ class Neo4jService:
                 lambda tx: [record.data() for record in tx.run(query, parameters or {})]
             )
 
-    def execute_single(self, query: str, parameters: dict = None) -> Optional[dict]:
+    def execute_single(self, query: str, parameters: dict = None) -> dict | None:
         """Execute a read query and return single result or None."""
         def work(tx):
             record = tx.run(query, parameters or {}).single()
@@ -91,37 +102,32 @@ class Neo4jService:
             return session.execute_read(work)
 
 
-# Global service instance
-_service: Optional[Neo4jService] = None
-
-
-def get_neo4j_service() -> Neo4jService:
-    """Get or create the Neo4j service instance."""
-    global _service
-    if _service is None:
-        _service = Neo4jService()
-    return _service
-
-
-def close_neo4j_service():
-    """Close the Neo4j service connection."""
-    global _service
-    if _service:
-        _service.close()
-        _service = None
-
-
-# Dependency injection for FastAPI
-def get_db() -> Generator[Neo4jService, None, None]:
-    """FastAPI dependency for database access."""
-    service = get_neo4j_service()
-    try:
-        yield service
-    finally:
-        pass  # Connection pooling handles cleanup
+# Re-exported so existing imports (`from services.neo4j_service import get_db`)
+# keep working; the datastore decides between Neo4j and the snapshot.
+def get_db():
+    from services.datastore import get_datastore
+    yield get_datastore()
 
 
 # Query helpers
+#
+# Each endpoint is answered by ONE query, because every Render -> Aura round
+# trip costs real latency. Queries that need to distinguish "not found" from
+# "found, but empty" anchor on the ingredient with MATCH (no row = 404) and
+# gather the rest with OPTIONAL MATCH + collect().
+
+_COMPOUND_FIELDS = (
+    "{.id, .name, .common_name, .odor_description, .odor_notes, .ingredient_count}"
+)
+_INGREDIENT_FIELDS = (
+    "{.id, .name, .category, .subcategory, generic_profile: coalesce({v}.generic_profile, false)}"
+)
+
+
+def _ingredient_map(var: str) -> str:
+    return var + " " + _INGREDIENT_FIELDS.replace("{v}", var)
+
+
 class IngredientQueries:
     """Cypher queries for ingredient operations."""
 
@@ -129,7 +135,8 @@ class IngredientQueries:
         MATCH (i:Ingredient)
         WHERE $category IS NULL OR i.category = $category
         RETURN i.id as id, i.name as name,
-               i.category as category, i.subcategory as subcategory
+               i.category as category, i.subcategory as subcategory,
+               coalesce(i.generic_profile, false) as generic_profile
         ORDER BY i.name
         SKIP $skip
         LIMIT $limit
@@ -140,8 +147,9 @@ class IngredientQueries:
         YIELD node, score
         RETURN node.id as id, node.name as name,
                node.category as category, node.subcategory as subcategory,
+               coalesce(node.generic_profile, false) as generic_profile,
                score
-        ORDER BY score DESC
+        ORDER BY score DESC, node.name
         LIMIT $limit
     """
 
@@ -149,41 +157,47 @@ class IngredientQueries:
         MATCH (i:Ingredient {id: $id})
         RETURN i.id as id, i.name as name,
                i.category as category, i.subcategory as subcategory,
-               i.aliases as aliases
+               i.aliases as aliases,
+               coalesce(i.generic_profile, false) as generic_profile
     """
 
-    GET_INGREDIENT_COMPOUNDS = """
-        MATCH (i:Ingredient {id: $id})-[r:CONTAINS]->(c:FlavorCompound)
-        RETURN c.id as id, c.name as name, c.common_name as common_name,
-               c.odor_description as odor_description,
-               r.concentration as concentration
-        ORDER BY r.concentration DESC
+    # Most distinctive (rarest) compounds first. FlavorDB has no
+    # concentrations, so rarity is the meaningful ordering.
+    GET_INGREDIENT_COMPOUNDS = f"""
+        MATCH (i:Ingredient {{id: $id}})
+        OPTIONAL MATCH (i)-[:CONTAINS]->(c:FlavorCompound)
+        WITH i, c ORDER BY c.ingredient_count, c.name
+        RETURN i.id AS ingredient_id, collect(c {_COMPOUND_FIELDS}) AS compounds
     """
 
     GET_PAIRINGS = """
-        MATCH (i:Ingredient {id: $id})-[p:PAIRS_WITH]-(other:Ingredient)
+        MATCH (i:Ingredient {id: $id})
+        OPTIONAL MATCH (i)-[p:PAIRS_WITH]-(other:Ingredient)
         WHERE p.score >= $min_score
-        RETURN other.id as id, other.name as name, other.category as category,
-               p.score as score, p.shared_compounds as shared_compounds,
-               p.key_compounds as key_compounds, p.explanation as explanation
-        ORDER BY p.score DESC
-        LIMIT $limit
+        WITH i, p, other ORDER BY p.score DESC, other.name
+        WITH i, collect(CASE WHEN other IS NULL THEN null ELSE {
+                 id: other.id, name: other.name, category: other.category,
+                 score: p.score, shared_compounds: p.shared_compounds,
+                 key_compounds: p.key_compounds, explanation: p.explanation
+             } END) AS pairings
+        RETURN i.id AS ingredient_id, pairings[..$limit] AS pairings
     """
 
-    COMPARE_INGREDIENTS = """
-        MATCH (i1:Ingredient {id: $id1})-[r1:CONTAINS]->(c:FlavorCompound)<-[r2:CONTAINS]-(i2:Ingredient {id: $id2})
-        RETURN c.id as id, c.name as name, c.common_name as common_name,
-               c.odor_description as odor_description,
-               r1.concentration as concentration_1,
-               r2.concentration as concentration_2
-        ORDER BY (r1.concentration + r2.concentration) DESC
-    """
-
-    GET_PAIRING_SCORE = """
-        MATCH (i1:Ingredient {id: $id1})-[p:PAIRS_WITH]-(i2:Ingredient {id: $id2})
-        RETURN p.score as score, p.shared_compounds as shared_compounds,
-               p.key_compounds as key_compounds, p.explanation as explanation
-        LIMIT 1
+    # Both ingredients, their shared compounds and their pairing, in one trip
+    COMPARE_INGREDIENTS = f"""
+        MATCH (a:Ingredient {{id: $id1}}), (b:Ingredient {{id: $id2}})
+        OPTIONAL MATCH (a)-[p:PAIRS_WITH]-(b)
+        WITH a, b, head(collect(p)) AS p
+        // A predicate, not one pattern: a pattern can't use the same CONTAINS
+        // edge twice, which would make comparing an ingredient with itself empty
+        OPTIONAL MATCH (a)-[:CONTAINS]->(c:FlavorCompound)
+        WHERE (b)-[:CONTAINS]->(c)
+        WITH a, b, p, c ORDER BY c.ingredient_count, c.name
+        RETURN {_ingredient_map("a")} AS ingredient_1,
+               {_ingredient_map("b")} AS ingredient_2,
+               p.score AS pairing_score,
+               p.explanation AS explanation,
+               collect(c {_COMPOUND_FIELDS}) AS shared_compounds
     """
 
 
@@ -193,24 +207,17 @@ class CompoundQueries:
     GET_COMPOUND = """
         MATCH (c:FlavorCompound {id: $id})
         RETURN c.id as id, c.name as name, c.common_name as common_name,
-               c.formula as formula, c.odor_description as odor_description,
-               c.taste_profiles as taste_profiles
+               c.odor_description as odor_description, c.odor_notes as odor_notes,
+               c.taste_profiles as taste_profiles,
+               c.ingredient_count as ingredient_count
     """
 
-    GET_COMPOUND_INGREDIENTS = """
-        MATCH (c:FlavorCompound {id: $id})<-[r:CONTAINS]-(i:Ingredient)
-        RETURN i.id as id, i.name as name, i.category as category,
-               r.concentration as concentration
-        ORDER BY r.concentration DESC
-        LIMIT $limit
-    """
-
-    LIST_COMPOUNDS = """
-        MATCH (c:FlavorCompound)
-        RETURN c.id as id, c.name as name, c.common_name as common_name
-        ORDER BY c.name
-        SKIP $skip
-        LIMIT $limit
+    GET_COMPOUND_INGREDIENTS = f"""
+        MATCH (c:FlavorCompound {{id: $id}})
+        OPTIONAL MATCH (c)<-[:CONTAINS]-(i:Ingredient)
+        WITH c, i ORDER BY i.name
+        WITH c, collect({_ingredient_map("i")}) AS ingredients
+        RETURN c.id AS compound_id, ingredients[..$limit] AS ingredients
     """
 
 
@@ -223,46 +230,95 @@ class ExploreQueries:
         ORDER BY count DESC
     """
 
-    GET_TASTE_PROFILES = """
-        MATCH (t:TasteProfile)
-        OPTIONAL MATCH (t)<-[:HAS_PROFILE]-(c:FlavorCompound)
-        RETURN t.id as id, t.name as name, t.description as description,
-               count(c) as compound_count
-        ORDER BY compound_count DESC
-    """
-
-    SURPRISE_PAIRINGS = """
+    # Candidate pool for surprise pairings: strongest cross-category edges,
+    # best first. The route filters near-duplicates and samples from it.
+    # Uses the pairs_score relationship index (see etl/load.py).
+    SURPRISE_POOL = """
         MATCH (i1:Ingredient)-[p:PAIRS_WITH]->(i2:Ingredient)
-        WHERE i1.category <> i2.category AND p.score > $min_score
+        WHERE p.score >= $min_score AND i1.category <> i2.category
+          AND NOT coalesce(i1.generic_profile, false)
+          AND NOT coalesce(i2.generic_profile, false)
         RETURN i1.id as id1, i1.name as name1, i1.category as category1,
                i2.id as id2, i2.name as name2, i2.category as category2,
                p.score as score, p.key_compounds as key_compounds,
                p.explanation as explanation
-        ORDER BY p.score DESC
-        LIMIT $limit
+        ORDER BY p.score DESC, i1.name, i2.name
+        LIMIT $pool
     """
 
+    # Flavour bridge: ingredients that pair with EVERY input. Two hops
+    # (input -> compound -> candidate), scoring each candidate/input pair
+    # live with the same IDF-cosine model as the ETL (etl/scoring.py), so it
+    # finds bridges even where the stored top-50 edges were pruned.
+    FLAVOUR_BRIDGE = """
+        MATCH (i:Ingredient) WHERE i.id IN $ids
+        WITH collect(i) AS inputs
+        WHERE size(inputs) = size($ids)
+        UNWIND inputs AS i
+        MATCH (i)-[:CONTAINS]->(c:FlavorCompound)<-[:CONTAINS]-(x:Ingredient)
+        WHERE NOT x.id IN $ids AND NOT coalesce(x.generic_profile, false)
+        WITH x, i, count(c) AS shared, sum(c.idf * c.idf) AS dot, sum(c.idf) AS mass
+        WITH x, i, shared,
+             dot / (x.idf_norm * i.idf_norm) * mass / (mass + $evidence_k) AS score
+        WHERE shared >= $min_shared AND score >= $min_score
+        WITH x, collect({id: i.id, name: i.name, score: score, shared: shared}) AS links
+        WHERE size(links) = size($ids)
+        WITH x, links,
+             reduce(p = 1.0, l IN links | p * l.score) ^ (1.0 / size(links)) AS bridge_score
+        ORDER BY bridge_score DESC, x.name
+        LIMIT $limit
+        // Compounds the bridge shares with every input, most distinctive first
+        OPTIONAL MATCH (x)-[:CONTAINS]->(c:FlavorCompound)
+        WHERE all(id IN $ids WHERE (c)<-[:CONTAINS]-(:Ingredient {id: id}))
+          AND NOT c.name STARTS WITH 'CID ' AND NOT c.name STARTS WITH 'CHEBI:'
+        WITH x, links, bridge_score, c ORDER BY c.idf DESC, c.name
+        RETURN x {.id, .name, .category, .subcategory,
+                  generic_profile: coalesce(x.generic_profile, false)} AS ingredient,
+               links, bridge_score,
+               collect(c.name)[..3] AS common_compounds
+        ORDER BY bridge_score DESC, ingredient.name
+    """
+
+    # Chemical path: the shortest chain of pairings between two ingredients;
+    # among equally short chains, the one whose weakest link is strongest.
+    CHEMICAL_PATH = """
+        MATCH (a:Ingredient {id: $source}), (b:Ingredient {id: $target})
+        OPTIONAL MATCH p = allShortestPaths((a)-[:PAIRS_WITH*..4]-(b))
+        WITH a, b, p,
+             [r IN relationships(p) | r.score] AS scores,
+             reduce(k = '', n IN nodes(p) | k + n.id + '/') AS key
+        WITH a, b, p, scores, key,
+             reduce(m = 1.0, s IN scores | CASE WHEN s < m THEN s ELSE m END) AS weakest,
+             reduce(t = 0.0, s IN scores | t + s) AS total
+        ORDER BY weakest DESC, total DESC, key
+        LIMIT 1
+        RETURN a.id AS source, b.id AS target,
+               CASE WHEN p IS NULL THEN [] ELSE
+                   [n IN nodes(p) | n {.id, .name, .category}] END AS nodes,
+               CASE WHEN p IS NULL THEN [] ELSE
+                   [r IN relationships(p) | {score: r.score, key_compounds: r.key_compounds}] END AS links
+    """
+
+    # Centre, its top neighbours, and the links among those neighbours, in
+    # one query: the neighbour ids are computed once and reused for the
+    # cross-links instead of re-running the traversal.
     EXPLORE_GRAPH = """
-        MATCH (center:Ingredient {id: $center})-[p:PAIRS_WITH]-(neighbor:Ingredient)
+        MATCH (center:Ingredient {id: $center})
+        OPTIONAL MATCH (center)-[p:PAIRS_WITH]-(n:Ingredient)
         WHERE p.score >= $min_score
-        WITH neighbor, p.score as score
-        ORDER BY score DESC
-        LIMIT $limit
-        RETURN neighbor.id as id, neighbor.name as name,
-               neighbor.category as category, score
-    """
-
-    EXPLORE_NEIGHBOR_LINKS = """
-        MATCH (center:Ingredient {id: $center})-[p:PAIRS_WITH]-(neighbor:Ingredient)
-        WHERE p.score >= $min_score
-        WITH neighbor, p.score as score
-        ORDER BY score DESC
-        LIMIT $limit
-        WITH collect(neighbor) as neighbors
-        UNWIND neighbors as a
-        MATCH (a)-[p2:PAIRS_WITH]-(b:Ingredient)
-        WHERE b IN neighbors AND a.id < b.id AND p2.score >= $cross_min_score
-        RETURN a.id as source, b.id as target, p2.score as score
+        WITH center, n, p.score AS score ORDER BY score DESC, n.name
+        WITH center, collect(CASE WHEN n IS NULL THEN null ELSE
+                 {id: n.id, name: n.name, category: n.category, score: score}
+             END)[..$limit] AS neighbors
+        WITH center, neighbors, [x IN neighbors | x.id] AS ids
+        OPTIONAL MATCH (a:Ingredient)-[q:PAIRS_WITH]-(b:Ingredient)
+        WHERE a.id IN ids AND b.id IN ids AND a.id < b.id
+              AND q.score >= $cross_min_score
+        RETURN center {.id, .name, .category} AS center,
+               neighbors,
+               collect(CASE WHEN q IS NULL THEN null ELSE
+                   {source: a.id, target: b.id, score: q.score}
+               END) AS links
     """
 
     GET_STATS = """
@@ -271,4 +327,17 @@ class ExploreQueries:
         MATCH ()-[r:CONTAINS]->() WITH ingredients, compounds, count(r) as contains
         MATCH ()-[p:PAIRS_WITH]->() WITH ingredients, compounds, contains, count(p) as pairings
         RETURN ingredients, compounds, contains, pairings
+    """
+
+    RANDOM_INGREDIENT = """
+        MATCH (i:Ingredient)
+        WHERE ($category IS NULL OR i.category = $category)
+          AND ($include_generic OR NOT coalesce(i.generic_profile, false))
+          AND ($min_pairings = 0 OR COUNT { (i)-[:PAIRS_WITH]-() } >= $min_pairings)
+        WITH i, rand() as r
+        ORDER BY r
+        LIMIT 1
+        RETURN i.id as id, i.name as name,
+               i.category as category, i.subcategory as subcategory,
+               coalesce(i.generic_profile, false) as generic_profile
     """

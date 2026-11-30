@@ -3,7 +3,7 @@
  */
 
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom';
-import { Home, Ingredient, Compare, Explore, About } from './pages';
+import { Home, Ingredient, Compound, Compare, Explore, Discover, Browse, About, NotFound } from './pages';
 import { WarmupOverlay } from './components';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import './App.css';
@@ -32,6 +32,8 @@ function NavBar() {
         <NavLink to="/" end>Graph</NavLink>
         <NavLink to="/compare">Compare</NavLink>
         <NavLink to="/explore">Explore</NavLink>
+        <NavLink to="/discover">Discover</NavLink>
+        <NavLink to="/browse">Browse</NavLink>
         <NavLink to="/about">About</NavLink>
       </div>
 
@@ -87,9 +89,13 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/ingredient/:id" element={<Ingredient />} />
+              <Route path="/compound/:id" element={<Compound />} />
               <Route path="/compare" element={<Compare />} />
+              <Route path="/discover" element={<Discover />} />
               <Route path="/explore" element={<Explore />} />
+              <Route path="/browse" element={<Browse />} />
               <Route path="/about" element={<About />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
 

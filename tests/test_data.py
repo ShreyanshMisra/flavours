@@ -1,259 +1,190 @@
 """
-Data Validation Tests
+Data integrity tests for the committed graph (data/neo4j/*.csv) and the API
+snapshot built from it.
 
-Tests to verify data integrity after ETL processing.
+These run in CI on every push, so a bad ETL change that collapses scores,
+leaks raw FlavorDB strings or breaks referential integrity fails the build.
 """
 
-import json
-import pytest
+import csv
+from collections import Counter, defaultdict
 from pathlib import Path
 
-# Paths
-DATA_DIR = Path(__file__).parent.parent / "data"
-PROCESSED_DIR = DATA_DIR / "processed"
-NEO4J_DIR = DATA_DIR / "neo4j"
+import pytest
+
+import normalize
+
+NEO4J_DIR = Path(__file__).parent.parent / "data" / "neo4j"
 
 
-def load_json(filepath: Path):
-    """Load JSON file if it exists."""
-    if filepath.exists():
-        with open(filepath, 'r') as f:
-            return json.load(f)
-    return None
+def read(name):
+    with open(NEO4J_DIR / name, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 
-# Skip all tests if processed data doesn't exist
-pytestmark = pytest.mark.skipif(
-    not (PROCESSED_DIR / "ingredients.json").exists(),
-    reason="Processed data not available. Run ETL pipeline first."
-)
+@pytest.fixture(scope="module")
+def ingredients():
+    return {r["id"]: r for r in read("ingredients.csv")}
 
 
-class TestIngredients:
-    """Tests for ingredient data."""
-
-    @pytest.fixture
-    def ingredients(self):
-        return load_json(PROCESSED_DIR / "ingredients.json")
-
-    def test_ingredients_exist(self, ingredients):
-        """Should have at least some ingredients."""
-        assert ingredients is not None
-        assert len(ingredients) > 0
-
-    def test_ingredients_have_required_fields(self, ingredients):
-        """Each ingredient should have required fields."""
-        required_fields = ['id', 'name', 'category']
-
-        for ing in ingredients:
-            for field in required_fields:
-                assert field in ing, f"Ingredient {ing.get('id', 'unknown')} missing {field}"
-                assert ing[field], f"Ingredient {ing.get('id', 'unknown')} has empty {field}"
-
-    def test_ingredient_ids_unique(self, ingredients):
-        """Ingredient IDs should be unique."""
-        ids = [ing['id'] for ing in ingredients]
-        assert len(ids) == len(set(ids)), "Duplicate ingredient IDs found"
-
-    def test_ingredient_ids_are_slugs(self, ingredients):
-        """Ingredient IDs should be lowercase slugs (no spaces or uppercase).
-
-        Accented letters (e.g. 'dragée') are allowed: they are valid in
-        URLs via percent-encoding and already used as IDs in the live
-        database.
-        """
-        import re
-        slug_pattern = re.compile(r'^[a-z0-9-]+$', re.UNICODE)
-
-        for ing in ingredients:
-            ascii_ok = slug_pattern.match(ing['id'])
-            unicode_ok = ing['id'] == ing['id'].lower() and ' ' not in ing['id']
-            assert ascii_ok or unicode_ok, \
-                f"Ingredient ID '{ing['id']}' is not a valid slug"
+@pytest.fixture(scope="module")
+def compounds():
+    return {r["id"]: r for r in read("compounds.csv")}
 
 
-class TestCompounds:
-    """Tests for compound data."""
-
-    @pytest.fixture
-    def compounds(self):
-        return load_json(PROCESSED_DIR / "compounds.json")
-
-    def test_compounds_exist(self, compounds):
-        """Should have at least some compounds."""
-        assert compounds is not None
-        assert len(compounds) > 0
-
-    def test_compounds_have_required_fields(self, compounds):
-        """Each compound should have required fields."""
-        required_fields = ['id', 'name']
-
-        for comp in compounds:
-            for field in required_fields:
-                assert field in comp, f"Compound {comp.get('id', 'unknown')} missing {field}"
-
-    def test_compound_ids_unique(self, compounds):
-        """Compound IDs should be unique."""
-        ids = [comp['id'] for comp in compounds]
-        assert len(ids) == len(set(ids)), "Duplicate compound IDs found"
+@pytest.fixture(scope="module")
+def contains():
+    return read("contains.csv")
 
 
-class TestIngredientCompounds:
-    """Tests for ingredient-compound relationships."""
-
-    @pytest.fixture
-    def relationships(self):
-        return load_json(PROCESSED_DIR / "ingredient_compounds.json")
-
-    @pytest.fixture
-    def ingredients(self):
-        return load_json(PROCESSED_DIR / "ingredients.json")
-
-    @pytest.fixture
-    def compounds(self):
-        return load_json(PROCESSED_DIR / "compounds.json")
-
-    def test_relationships_exist(self, relationships):
-        """Should have ingredient-compound relationships."""
-        assert relationships is not None
-        assert len(relationships) > 0
-
-    def test_relationships_have_required_fields(self, relationships):
-        """Each relationship should have required fields."""
-        required_fields = ['ingredient_id', 'compound_id', 'concentration']
-
-        for rel in relationships:
-            for field in required_fields:
-                assert field in rel, f"Relationship missing {field}"
-
-    def test_concentrations_normalized(self, relationships):
-        """Concentrations should be between 0 and 1."""
-        for rel in relationships:
-            conc = rel['concentration']
-            assert 0 <= conc <= 1, \
-                f"Concentration {conc} out of range for {rel['ingredient_id']}"
-
-    def test_relationships_reference_valid_ingredients(self, relationships, ingredients):
-        """Relationships should reference existing ingredients."""
-        ingredient_ids = {ing['id'] for ing in ingredients}
-
-        for rel in relationships:
-            assert rel['ingredient_id'] in ingredient_ids, \
-                f"Relationship references unknown ingredient: {rel['ingredient_id']}"
-
-    def test_relationships_reference_valid_compounds(self, relationships, compounds):
-        """Relationships should reference existing compounds."""
-        compound_ids = {comp['id'] for comp in compounds}
-
-        for rel in relationships:
-            assert rel['compound_id'] in compound_ids, \
-                f"Relationship references unknown compound: {rel['compound_id']}"
+@pytest.fixture(scope="module")
+def pairs():
+    return read("pairs_with.csv")
 
 
-class TestPairings:
-    """Tests for pairing data."""
-
-    @pytest.fixture
-    def pairings(self):
-        return load_json(PROCESSED_DIR / "pairings.json")
-
-    @pytest.fixture
-    def ingredients(self):
-        return load_json(PROCESSED_DIR / "ingredients.json")
-
-    def test_pairings_exist(self, pairings):
-        """Should have computed pairings."""
-        assert pairings is not None
-        assert len(pairings) > 0
-
-    def test_pairings_have_required_fields(self, pairings):
-        """Each pairing should have required fields."""
-        required_fields = ['ingredient_a', 'ingredient_b', 'score', 'shared_compounds']
-
-        for pair in pairings:
-            for field in required_fields:
-                assert field in pair, f"Pairing missing {field}"
-
-    def test_pairing_scores_valid(self, pairings):
-        """Pairing scores should be between 0 and 1."""
-        for pair in pairings:
-            score = pair['score']
-            assert 0 <= score <= 1, \
-                f"Score {score} out of range for {pair['ingredient_a']} + {pair['ingredient_b']}"
-
-    def test_pairings_reference_valid_ingredients(self, pairings, ingredients):
-        """Pairings should reference existing ingredients."""
-        ingredient_ids = {ing['id'] for ing in ingredients}
-
-        for pair in pairings:
-            assert pair['ingredient_a'] in ingredient_ids, \
-                f"Pairing references unknown ingredient: {pair['ingredient_a']}"
-            assert pair['ingredient_b'] in ingredient_ids, \
-                f"Pairing references unknown ingredient: {pair['ingredient_b']}"
-
-    def test_pairings_have_shared_compounds(self, pairings):
-        """Pairings should have at least one shared compound."""
-        for pair in pairings:
-            assert pair['shared_compounds'] > 0, \
-                f"Pairing {pair['ingredient_a']} + {pair['ingredient_b']} has no shared compounds"
+@pytest.fixture(scope="module")
+def neighbors(pairs):
+    adj = defaultdict(list)
+    for p in pairs:
+        score = float(p["score"])
+        adj[p["ingredient_a"]].append((score, p["ingredient_b"]))
+        adj[p["ingredient_b"]].append((score, p["ingredient_a"]))
+    return {k: [i for _, i in sorted(v, reverse=True)] for k, v in adj.items()}
 
 
-class TestNeo4jCSVs:
-    """Tests for Neo4j import CSV files."""
+# --- Shape and referential integrity --------------------------------------------
 
-    def test_ingredients_csv_exists(self):
-        """ingredients.csv should exist."""
-        assert (NEO4J_DIR / "ingredients.csv").exists()
+class TestIntegrity:
 
-    def test_compounds_csv_exists(self):
-        """compounds.csv should exist."""
-        assert (NEO4J_DIR / "compounds.csv").exists()
+    def test_counts(self, ingredients, compounds, contains):
+        assert len(ingredients) == 935
+        assert len(compounds) == 1788
+        assert len(contains) == 60208
 
-    def test_contains_csv_exists(self):
-        """contains.csv should exist."""
-        assert (NEO4J_DIR / "contains.csv").exists()
+    def test_ids_are_unique_slugs(self, ingredients):
+        for ing_id in ingredients:
+            assert ing_id == ing_id.lower() and " " not in ing_id
 
-    def test_pairs_with_csv_exists(self):
-        """pairs_with.csv should exist."""
-        assert (NEO4J_DIR / "pairs_with.csv").exists()
+    def test_contains_references_exist(self, ingredients, compounds, contains):
+        for r in contains:
+            assert r["ingredient_id"] in ingredients
+            assert r["compound_id"] in compounds
+
+    def test_pairs_reference_ingredients(self, ingredients, pairs):
+        for p in pairs:
+            assert p["ingredient_a"] in ingredients
+            assert p["ingredient_b"] in ingredients
+
+    def test_no_self_or_duplicate_pairs(self, pairs):
+        keys = [frozenset((p["ingredient_a"], p["ingredient_b"])) for p in pairs]
+        assert all(len(k) == 2 for k in keys)
+        assert len(keys) == len(set(keys))
+
+    def test_belongs_to_matches_categories(self, ingredients):
+        categories = {r["id"] for r in read("categories.csv")}
+        links = read("belongs_to.csv")
+        assert len(links) == len(ingredients)
+        for r in links:
+            assert r["category_id"] in categories
+            assert ingredients[r["ingredient_id"]]["category"] == r["category_id"]
+
+    def test_ingredient_counts_match_contains(self, compounds, contains):
+        actual = Counter(r["compound_id"] for r in contains)
+        for cid, comp in compounds.items():
+            assert int(comp["ingredient_count"]) == actual[cid]
 
 
-class TestKnownPairings:
-    """Tests for well-known flavor pairings."""
+# --- Scoring ----------------------------------------------------------------------
 
-    @pytest.fixture
-    def pairings(self):
-        return load_json(PROCESSED_DIR / "pairings.json")
+class TestScores:
 
-    @pytest.fixture
-    def ingredients(self):
-        return load_json(PROCESSED_DIR / "ingredients.json")
+    def test_scores_in_range_and_not_saturated(self, pairs):
+        scores = [float(p["score"]) for p in pairs]
+        assert min(scores) >= 0.1
+        assert max(scores) < 0.99
+        assert sum(s >= 0.9 for s in scores) / len(scores) < 0.01
 
-    def get_pairing_score(self, pairings, ing_a, ing_b):
-        """Get pairing score for two ingredients by name substring."""
-        ing_a_lower = ing_a.lower()
-        ing_b_lower = ing_b.lower()
+    def test_scores_are_spread_out(self, pairs):
+        scores = sorted(float(p["score"]) for p in pairs)
+        assert scores[len(scores) // 2] < 0.5       # median
+        assert len(set(scores)) > len(scores) / 10  # not a handful of values
 
-        for pair in pairings:
-            a = pair['ingredient_a'].lower()
-            b = pair['ingredient_b'].lower()
+    def test_no_large_ties(self, pairs):
+        # Before the IDF model, 93,967 pairings were tied at exactly 1.0
+        _, largest_tie = Counter(p["score"] for p in pairs).most_common(1)[0]
+        assert largest_tie < 200
 
-            if (ing_a_lower in a and ing_b_lower in b) or \
-               (ing_a_lower in b and ing_b_lower in a):
-                return pair['score']
+    def test_no_fake_concentrations(self, contains):
+        assert "concentration" not in contains[0]
 
-        return None
+    def test_pruned_to_top_50_per_ingredient(self, pairs):
+        assert len(pairs) < 25_000
+        # Every pairing scores at least the 50th-best score of one of its
+        # ingredients (compared by score, so ties at the cutoff don't matter)
+        scores = defaultdict(list)
+        for p in pairs:
+            scores[p["ingredient_a"]].append(float(p["score"]))
+            scores[p["ingredient_b"]].append(float(p["score"]))
+        cutoff = {k: sorted(v, reverse=True)[min(49, len(v) - 1)] for k, v in scores.items()}
+        for p in pairs:
+            score = float(p["score"])
+            assert score >= cutoff[p["ingredient_a"]] or score >= cutoff[p["ingredient_b"]]
 
-    @pytest.mark.skip(reason="Depends on specific ingredients in dataset")
-    def test_tomato_basil_pair_well(self, pairings):
-        """Tomato and basil should have a good pairing score."""
-        score = self.get_pairing_score(pairings, "tomato", "basil")
-        if score is not None:
-            assert score > 0.4, f"Tomato + basil score too low: {score}"
+    def test_background_compounds_never_lead_key_compounds(self, compounds, pairs):
+        by_name = {c["name"]: int(c["ingredient_count"]) for c in compounds.values()}
+        for p in pairs:
+            first = p["key_compounds"].split(";")[0]
+            assert by_name.get(first, 0) < 500, (p, first)
 
-    @pytest.mark.skip(reason="Depends on specific ingredients in dataset")
-    def test_chocolate_raspberry_pair_well(self, pairings):
-        """Chocolate and raspberry should pair well."""
-        score = self.get_pairing_score(pairings, "chocolate", "raspberry")
-        if score is not None:
-            assert score > 0.4, f"Chocolate + raspberry score too low: {score}"
+    def test_background_only_overlaps_dropped(self, pairs):
+        # Marshmallow's 3 compounds are all near-ubiquitous (thiamine etc.)
+        assert not [p for p in pairs if "marshmallow" in (p["ingredient_a"], p["ingredient_b"])]
+
+
+# --- Known pairings -------------------------------------------------------------
+
+@pytest.mark.parametrize("ingredient, expected", [
+    ("basil", {"oregano", "rosemary", "marjoram"}),
+    ("garlic", {"onion", "chive", "leek"}),
+    ("lemon", {"lime", "orange", "mandarin-orange"}),
+    ("cinnamon", {"cassia", "nutmeg"}),
+    ("strawberry", {"apple", "pineapple"}),
+])
+def test_known_pairings_rank_near_the_top(neighbors, ingredient, expected):
+    assert expected <= set(neighbors[ingredient][:10])
+
+
+# --- Cleaned FlavorDB fields ----------------------------------------------------
+
+class TestCleanFields:
+
+    def test_every_ingredient_has_a_known_category(self, ingredients):
+        assert {r["category"] for r in ingredients.values()} <= set(normalize.CATEGORIES) - {"other"}
+
+    def test_no_raw_odor_delimiters(self, compounds):
+        assert not [c for c in compounds.values() if "@" in c["odor_description"]]
+
+    def test_odor_notes_match_description(self, compounds):
+        for c in compounds.values():
+            notes = [n for n in c["odor_notes"].split(";") if n]
+            assert ", ".join(notes) == c["odor_description"]
+
+    def test_no_self_aliases(self, ingredients):
+        for r in ingredients.values():
+            for alias in filter(None, r["aliases"].split(";")):
+                assert alias.lower() != r["name"].lower()
+                assert "-" not in alias
+
+    def test_formula_column_dropped(self, compounds):
+        assert "formula" not in next(iter(compounds.values()))
+
+
+# --- API snapshot ---------------------------------------------------------------
+
+def test_snapshot_matches_csvs(ingredients, compounds, pairs):
+    from services.memory_store import InMemoryStore
+
+    store = InMemoryStore()
+    assert len(store.ingredients) == len(ingredients)
+    assert len(store.compounds) == len(compounds)
+    assert len(store.pairs) == len(pairs)

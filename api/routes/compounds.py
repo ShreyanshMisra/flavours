@@ -3,87 +3,42 @@ Compound API Routes
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from slowapi import Limiter
-from slowapi.util import get_remote_address
 
-from services.neo4j_service import (
-    Neo4jService,
-    get_db,
-    CompoundQueries as Q
-)
-from models.schemas import (
-    CompoundBase,
-    CompoundDetail,
-    IngredientInCompound,
-)
+from models.schemas import CompoundDetail, IngredientBase
+from rate_limit import DEFAULT_LIMIT, limiter
+from services.datastore import Datastore
+from services.neo4j_service import CompoundQueries as Q
+from services.neo4j_service import get_db
 
 router = APIRouter(prefix="/compounds", tags=["compounds"])
 
-# Rate limiter (shared with main app)
-limiter = Limiter(key_func=get_remote_address)
-
-
-@router.get("", response_model=list[CompoundBase])
-@limiter.limit("120/minute")
-def list_compounds(
-    request: Request,
-    skip: int = Query(0, ge=0, description="Number of items to skip"),
-    limit: int = Query(50, ge=1, le=200, description="Maximum items to return"),
-    db: Neo4jService = Depends(get_db)
-):
-    """
-    List flavor compounds.
-
-    - **skip**: Pagination offset
-    - **limit**: Maximum results (max 200)
-    """
-    results = db.execute_query(
-        Q.LIST_COMPOUNDS,
-        {"skip": skip, "limit": limit}
-    )
-
-    return [CompoundBase(**r) for r in results]
+NOT_FOUND = HTTPException(status_code=404, detail="Compound not found")
 
 
 @router.get("/{compound_id}", response_model=CompoundDetail)
-@limiter.limit("120/minute")
+@limiter.limit(DEFAULT_LIMIT)
 def get_compound(
     request: Request,
     compound_id: str,
-    db: Neo4jService = Depends(get_db)
+    db: Datastore = Depends(get_db),
 ):
-    """
-    Get detailed information about a specific flavor compound.
-    """
+    """Get detailed information about a specific flavour compound."""
     result = db.execute_single(Q.GET_COMPOUND, {"id": compound_id})
-
     if not result:
-        raise HTTPException(status_code=404, detail="Compound not found")
-
+        raise NOT_FOUND
     return CompoundDetail(**result)
 
 
-@router.get("/{compound_id}/ingredients", response_model=list[IngredientInCompound])
-@limiter.limit("120/minute")
+@router.get("/{compound_id}/ingredients", response_model=list[IngredientBase])
+@limiter.limit(DEFAULT_LIMIT)
 def get_compound_ingredients(
     request: Request,
     compound_id: str,
-    limit: int = Query(50, ge=1, le=200, description="Maximum ingredients to return"),
-    db: Neo4jService = Depends(get_db)
+    limit: int = Query(50, ge=1, le=1000, description="Maximum ingredients to return"),
+    db: Datastore = Depends(get_db),
 ):
-    """
-    Get all ingredients that contain a specific compound.
-
-    Returns ingredients sorted by compound concentration (highest first).
-    """
-    # First verify compound exists
-    compound = db.execute_single(Q.GET_COMPOUND, {"id": compound_id})
-    if not compound:
-        raise HTTPException(status_code=404, detail="Compound not found")
-
-    results = db.execute_query(
-        Q.GET_COMPOUND_INGREDIENTS,
-        {"id": compound_id, "limit": limit}
-    )
-
-    return [IngredientInCompound(**r) for r in results]
+    """Get the ingredients that contain a compound, sorted by name."""
+    result = db.execute_single(Q.GET_COMPOUND_INGREDIENTS, {"id": compound_id, "limit": limit})
+    if not result:
+        raise NOT_FOUND
+    return [IngredientBase(**i) for i in result["ingredients"]]

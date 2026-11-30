@@ -1,4 +1,4 @@
-# Render Blueprint for Flavor Pairing API
+# Render Blueprint for Flavour Pairing API
 # https://render.com/docs/blueprint-spec
 
 services:
@@ -9,18 +9,19 @@ services:
     plan: free
     rootDir: api
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    # Trust Render's proxy for the client IP, so rate limits are per visitor
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
     envVars:
+      # Connection details are set in the Render dashboard, not committed.
+      # If they are missing, the API serves its bundled snapshot.
       - key: NEO4J_URI
-        value: neo4j+s://661b1da2.databases.neo4j.io
+        sync: false
       - key: NEO4J_USER
-        value: 661b1da2
+        sync: false
       - key: NEO4J_DATABASE
-        value: 661b1da2
+        sync: false
       - key: NEO4J_PASSWORD
-        sync: false  # Will prompt for value during setup
+        sync: false
       - key: CORS_ORIGINS
-        value: http://localhost:3000,http://localhost:5173,https://flavours-neo4j.vercel.app,https://flavours-api-3cxe.onrender.com
-      - key: API_KEY_REQUIRED
-        value: "false"
+        value: http://localhost:3000,http://localhost:5173,https://flavours-neo4j.vercel.app
     healthCheckPath: /health

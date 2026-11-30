@@ -6,11 +6,21 @@ Output: data/processed/ingredients.json, compounds.json, categories.json
 """
 
 import json
-import re
 import logging
-from pathlib import Path
-from typing import Optional
+import re
+import sys
 from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).parent))
+from normalize import (  # noqa: E402
+    CATEGORIES,
+    clean_aliases,
+    format_odor,
+    normalize_category,
+    parse_odor,
+)
 
 # Configure logging
 logging.basicConfig(
@@ -30,15 +40,15 @@ def ensure_directories():
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def load_json(filepath: Path) -> Optional[any]:
+def load_json(filepath: Path) -> Any | None:
     """Load data from JSON file if it exists."""
     if filepath.exists():
-        with open(filepath, 'r', encoding='utf-8') as f:
+        with open(filepath, encoding='utf-8') as f:
             return json.load(f)
     return None
 
 
-def save_json(data: any, filepath: Path):
+def save_json(data: Any, filepath: Path):
     """Save data to JSON file."""
     with open(filepath, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
@@ -72,73 +82,13 @@ def normalize_name(name: str) -> str:
 
 def extract_category(entity: dict) -> tuple[str, str]:
     """
-    Extract category and subcategory from entity data.
+    Map FlavorDB's category (e.g. "fishseafood-fish", "nutseed-legume") to a
+    display parent and subcategory label. See normalize.CATEGORIES.
 
     Returns:
-        Tuple of (category, subcategory)
+        Tuple of (category id, subcategory label)
     """
-    # FlavorDB uses 'category' field
-    category_raw = entity.get('category', '').lower().strip()
-
-    # Map FlavorDB categories to our categories
-    category_mapping = {
-        'fruit': ('fruit', ''),
-        'vegetable': ('vegetable', ''),
-        'spice': ('spice', ''),
-        'herb': ('herb', ''),
-        'meat': ('protein', 'meat'),
-        'fish': ('protein', 'fish'),
-        'seafood': ('protein', 'seafood'),
-        'poultry': ('protein', 'poultry'),
-        'dairy': ('dairy', ''),
-        'cereal': ('grain', 'cereal'),
-        'grain': ('grain', ''),
-        'legume': ('legume', ''),
-        'nut': ('nut', ''),
-        'seed': ('seed', ''),
-        'beverage': ('beverage', ''),
-        'alcoholic beverage': ('beverage', 'alcoholic'),
-        'plant': ('plant', ''),
-        'fungus': ('fungus', ''),
-        'animal product': ('animal product', ''),
-        'flower': ('plant', 'flower'),
-        'additive': ('additive', ''),
-        'bakery': ('bakery', ''),
-        'dish': ('dish', ''),
-        'plant derivative': ('plant', 'derivative'),
-        'essential oil': ('oil', 'essential'),
-    }
-
-    if category_raw in category_mapping:
-        return category_mapping[category_raw]
-
-    # Default: use raw category
-    return (category_raw if category_raw else 'other', '')
-
-
-def calculate_concentration(molecule_data: dict, max_concentration: float) -> float:
-    """
-    Calculate normalized concentration (0-1) for a molecule.
-
-    Uses fooddb_flavor_profile or other available metrics.
-    """
-    # Try to get concentration from various fields
-    # FlavorDB may have different fields depending on the version
-
-    # Default to a mid-range value if no concentration data
-    concentration = 0.5
-
-    # Check for flavor profile score
-    if 'fooddb_flavor_profile' in molecule_data:
-        profile = molecule_data['fooddb_flavor_profile']
-        if profile and isinstance(profile, (int, float)):
-            concentration = min(float(profile) / 100, 1.0)
-
-    # Normalize against max if provided
-    if max_concentration > 0:
-        concentration = concentration / max_concentration
-
-    return round(min(max(concentration, 0.0), 1.0), 4)
+    return normalize_category(entity.get('category', ''), entity.get('subcategory', ''))
 
 
 def extract_taste_profiles(odor_description: str) -> list[str]:
@@ -208,10 +158,9 @@ def process_entities() -> tuple[list, dict]:
         category, subcategory = extract_category(entity)
         category_counts[category] += 1
 
-        # Build aliases list
-        aliases = []
-        if entity.get('entity_alias') and entity.get('entity_alias') != name_raw:
-            aliases.append(entity.get('entity_alias'))
+        # Build aliases list, dropping ones that only restate the name
+        # (FlavorDB's entity_alias is often a slug like "bread-rye")
+        aliases = clean_aliases(name, [entity.get('entity_alias', '')])
 
         # Check if we have detailed compound data for this entity
         compound_file = COMPOUNDS_DIR / f"{entity_id}.json"
@@ -301,8 +250,10 @@ def _process_single_molecule(mol: dict) -> dict:
     if not name:
         name = f"Compound {pubchem_id}"
 
-    # Get odor/flavor description
-    odor = mol.get('flavor_profile', '') or mol.get('odor', '') or ''
+    # Odor notes arrive "@"-delimited ("sour@cheesy@sweat"); split and dedupe
+    odor_raw = mol.get('flavor_profile', '') or mol.get('odor', '') or ''
+    odor_notes = parse_odor(odor_raw)
+    odor = format_odor(odor_notes)
 
     # Extract taste profiles
     taste_profiles = extract_taste_profiles(odor)
@@ -313,8 +264,8 @@ def _process_single_molecule(mol: dict) -> dict:
         'name': name,
         'common_name': common_name,
         'iupac_name': iupac_name,
-        'formula': mol.get('molecular_formula', ''),
         'odor_description': odor,
+        'odor_notes': odor_notes,
         'taste_profiles': taste_profiles,
         'cas_number': mol.get('cas_id', ''),
     }
@@ -347,22 +298,17 @@ def process_ingredient_compounds(ingredients: list, compounds_lookup: dict) -> l
         if not molecules:
             continue
 
-        # Find max concentration for normalization
-        max_conc = 1.0
-
+        # FlavorDB lists which molecules occur in an entity but not how much,
+        # so the relationship records presence only.
         for mol in molecules:
             pubchem_id = str(mol.get('pubchem_id', ''))
 
             if not pubchem_id or pubchem_id not in compounds_lookup:
                 continue
 
-            # Calculate concentration
-            concentration = calculate_concentration(mol, max_conc)
-
             relationship = {
                 'ingredient_id': ingredient['id'],
                 'compound_id': pubchem_id,
-                'concentration': concentration,
                 'source': 'flavordb',
             }
 
@@ -373,32 +319,12 @@ def process_ingredient_compounds(ingredients: list, compounds_lookup: dict) -> l
 
 
 def build_categories(category_counts: dict) -> list:
-    """Build category nodes from counts."""
-    categories = []
-
-    # Define category hierarchy
-    category_parents = {
-        'meat': 'protein',
-        'fish': 'protein',
-        'seafood': 'protein',
-        'poultry': 'protein',
-        'cereal': 'grain',
-        'alcoholic': 'beverage',
-        'essential': 'oil',
-        'derivative': 'plant',
-        'flower': 'plant',
-    }
-
-    for category, count in category_counts.items():
-        cat_entry = {
-            'id': slugify(category),
-            'name': normalize_name(category),
-            'count': count,
-            'parent_id': category_parents.get(category),
-        }
-        categories.append(cat_entry)
-
-    return categories
+    """Build category nodes (display parents), in the canonical CATEGORIES order."""
+    return [
+        {'id': cat_id, 'name': name, 'count': category_counts[cat_id], 'parent_id': ''}
+        for cat_id, name in CATEGORIES.items()
+        if category_counts.get(cat_id)
+    ]
 
 
 def build_taste_profiles() -> list:

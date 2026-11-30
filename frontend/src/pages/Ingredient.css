@@ -90,6 +90,18 @@
   font-style: italic;
 }
 
+.data-note {
+  margin: 12px 0 0;
+  max-width: 560px;
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-left: 3px solid currentColor;
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 0 4px 4px 0;
+  opacity: 0.9;
+}
+
 /* Content Grid */
 .ingredient-content {
   display: grid;
@@ -161,6 +173,7 @@
 
 /* Sidebar */
 .ingredient-sidebar {
+  min-width: 0; /* let the graph shrink with the grid column */
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -185,6 +198,12 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.compounds-caption {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
 .compounds-more {

@@ -1,0 +1,111 @@
+.browse-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.browse-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.browse-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-transform: capitalize;
+}
+
+.browse-header p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--category-color, var(--color-border));
+  border-radius: var(--radius-sm);
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.category-chip:hover {
+  background: var(--color-bg-subtle);
+}
+
+.category-chip.active {
+  color: var(--color-text);
+  background: var(--color-primary-subtle);
+  border-color: var(--color-primary);
+  font-weight: 600;
+}
+
+.chip-count {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.browse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.browse-loading,
+.browse-empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.browse-error {
+  text-align: center;
+  padding: 24px;
+  color: var(--color-error);
+}
+
+.browse-more {
+  display: block;
+  margin: 24px auto 0;
+  padding: 10px 18px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.browse-more:hover {
+  background: var(--color-bg-subtle);
+}
+
+@media (max-width: 768px) {
+  .browse-page {
+    padding: 24px 16px;
+  }
+
+  .browse-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

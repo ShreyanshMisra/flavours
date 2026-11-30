@@ -9,14 +9,14 @@ import { useIngredient, useGraphData } from '../hooks/useApi';
 import { PairingList } from '../components/PairingList';
 import { CompoundBadge } from '../components/CompoundBadge';
 import { GraphExplorer } from '../components/GraphExplorer';
-import { getCategoryColor } from '../components/IngredientCard';
+import { getCategoryColor, getCategoryLabel } from '../utils/categories';
 import './Ingredient.css';
 
 export function Ingredient() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { ingredient, compounds, pairings, loading, error } = useIngredient(id);
-  const { graphData } = useGraphData(id, { minScore: 0.4, limit: 15 });
+  const { graphData } = useGraphData(id, { minScore: 0.15, limit: 15 });
 
   if (loading) {
     return (
@@ -49,15 +49,15 @@ export function Ingredient() {
           <div className="breadcrumb">
             <Link to="/">Home</Link>
             <span>/</span>
-            <Link to={`/browse?category=${ingredient.category}`}>
-              {ingredient.category}
+            <Link to={`/browse?category=${encodeURIComponent(ingredient.category)}`}>
+              {getCategoryLabel(ingredient.category)}
             </Link>
           </div>
 
           <h1>{ingredient.name}</h1>
 
           <div className="ingredient-meta">
-            <span className="category-badge">{ingredient.category}</span>
+            <span className="category-badge">{getCategoryLabel(ingredient.category)}</span>
             {ingredient.subcategory && (
               <span className="subcategory">{ingredient.subcategory}</span>
             )}
@@ -66,6 +66,13 @@ export function Ingredient() {
           {ingredient.aliases && ingredient.aliases.length > 0 && (
             <p className="aliases">
               Also known as: {ingredient.aliases.join(', ')}
+            </p>
+          )}
+
+          {ingredient.generic_profile && (
+            <p className="data-note" role="note">
+              FlavorDB lists the same compound profile for this ingredient as for
+              several unrelated foods, so its pairings are approximate.
             </p>
           )}
         </div>
@@ -98,7 +105,12 @@ export function Ingredient() {
         <aside className="ingredient-sidebar">
           {/* Compounds */}
           <section className="compounds-section">
-            <h3>Flavor Compounds ({compounds.length})</h3>
+            <h3>Flavour Compounds ({compounds.length})</h3>
+            {compounds.length > 0 && (
+              <p className="compounds-caption">
+                Most distinctive first: compounds found in the fewest ingredients.
+              </p>
+            )}
 
             {compounds.length > 0 ? (
               <div className="compounds-list">
@@ -106,7 +118,7 @@ export function Ingredient() {
                   <CompoundBadge
                     key={compound.id}
                     compound={compound}
-                    showConcentration={true}
+                    showRarity
                   />
                 ))}
                 {compounds.length > 10 && (
@@ -126,7 +138,6 @@ export function Ingredient() {
               <h3>Pairing Network</h3>
               <GraphExplorer
                 data={graphData}
-                width={350}
                 height={300}
                 onNodeClick={(node) => {
                   if (node.id !== id) {

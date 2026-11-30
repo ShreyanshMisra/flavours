@@ -20,9 +20,10 @@
 
 .ingredient-card-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: 6px 10px;
 }
 
 .ingredient-name {
@@ -32,16 +33,29 @@
   color: var(--color-text);
 }
 
-.category-badge {
+/* Neutral pill + colour dot: readable on every category colour, both themes.
+   The card's left border already carries the category colour. */
+.ingredient-card .category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 10px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  padding: 3px 6px;
-  background: var(--category-color);
-  color: white;
-  border-radius: 3px;
+  padding: 3px 7px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  border-radius: 999px;
   white-space: nowrap;
+}
+
+.ingredient-card .category-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--category-color);
 }
 
 .ingredient-subcategory {
@@ -49,33 +63,4 @@
   font-size: 12px;
   color: var(--color-text-muted);
   text-transform: capitalize;
-}
-
-/* Compact variant */
-.ingredient-card-compact {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  cursor: pointer;
-  transition: background-color var(--transition-fast);
-}
-
-.ingredient-card-compact:hover {
-  background-color: var(--color-bg-subtle);
-}
-
-.ingredient-card-compact .ingredient-name {
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.category-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--category-color);
 }

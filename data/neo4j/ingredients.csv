@@ -1,936 +1,936 @@
-id,name,category,subcategory,aliases
-bakery-products,Bakery Products,bakery,,bakery
-bread,Bread,bakery,,bread
-rye-bread,Rye Bread,bakery,,bread-rye
-wheaten-bread,Wheaten Bread,bakery,,bread-wheaten
-white-bread,White Bread,bakery,,bread-white
-wholewheat-bread,Wholewheat Bread,bakery,,bread-wholewheat
-wort,Wort,beverage,,wort
-arrack,Arrack,beverage-alcoholic,,arrack
-beer,Beer,beverage-alcoholic,,beer
-bantu-beer,Bantu Beer,beverage-alcoholic,,beer
-brandy,Brandy,beverage-alcoholic,,brandy
-anise-brandy,Anise Brandy,beverage-alcoholic,,brandy-anise
-apple-brandy,Apple Brandy,beverage-alcoholic,,brandy-apple
-armagnac-brandy,Armagnac Brandy,beverage-alcoholic,,brandy-armagnac
-blackberry-brandy,Blackberry Brandy,beverage-alcoholic,,brandy-blackberry
-cherry-brandy,Cherry Brandy,beverage-alcoholic,,brandy-cherry
-cognac-brandy,Cognac Brandy,beverage-alcoholic,,brandy-cognac
-papaya-brandy,Papaya Brandy,beverage-alcoholic,,brandy-papaya
-pear-brandy,Pear Brandy,beverage-alcoholic,,brandy-pear
-plum-brandy,Plum Brandy,beverage-alcoholic,,brandy-plum
-raspberry-brandy,Raspberry Brandy,beverage-alcoholic,,brandy-raspberry
-weinbrand-brandy,Weinbrand Brandy,beverage-alcoholic,,brandy-weinbrand
-gin,Gin,beverage-alcoholic,,gin
-rum,Rum,beverage-alcoholic,,rum
-whisky,Whisky,beverage-alcoholic,,whisky
-bourbon-whisky,Bourbon Whisky,beverage-alcoholic,,whisky-bourbon
-canadian-whisky,Canadian Whisky,beverage-alcoholic,,whisky-canadian
-finnish-whisky,Finnish Whisky,beverage-alcoholic,,whisky-finnish
-japanese-whisky,Japanese Whisky,beverage-alcoholic,,whisky-japanese
-malt-whisky,Malt Whisky,beverage-alcoholic,,whisky-malt
-scotch-whisky,Scotch Whisky,beverage-alcoholic,,whisky-scotch
-wine,Wine,beverage-alcoholic,,wine
-bilberry-wine,Bilberry Wine,beverage-alcoholic,,wine-bilberry
-botrytized-wine,Botrytized Wine,beverage-alcoholic,,wine-botrytized
-champagne,Champagne,beverage-alcoholic,,wine-champagne
-cider,Cider,beverage-alcoholic,,wine-cider
-plum-wine,Plum Wine,beverage-alcoholic,,wine-plum
-port-wine,Port Wine,beverage-alcoholic,,wine-port
-red-wine,Red Wine,beverage-alcoholic,,wine-red
-rose-wine,Rose Wine,beverage-alcoholic,,wine-rose
-sake,Sake,beverage-alcoholic,,wine-sake
-sherry,Sherry,beverage-alcoholic,,wine-sherry
-sparkling-wine,Sparkling Wine,beverage-alcoholic,,wine-sparkling
-strawberry-wine,Strawberry Wine,beverage-alcoholic,,wine-strawberry
-white-wine,White Wine,beverage-alcoholic,,wine-white
-coffee,Coffee,beverage-caffeinated,,coffee
-mate,Mate,beverage-caffeinated,,mate
-black-tea,Black Tea,beverage-caffeinated,,tea-black
-green-tea,Green Tea,beverage-caffeinated,,tea-green
-roibos-tea,Roibos Tea,beverage-caffeinated,,tea-rooibos
-barley,Barley,cerealcrop-cereal,,barley
-crispbread,Crispbread,cerealcrop-cereal,,crispbread
-malt,Malt,cerealcrop-cereal,,malt
-oats,Oats,cerealcrop-cereal,,oats
-rice,Rice,cerealcrop-cereal,,rice
-corn,Corn,cerealcrop-maize,,corn
-corn-oil,Corn Oil,cerealcrop-maize,,corn-oil
-popcorn,Popcorn,cerealcrop-maize,,corn-popcorn
-sweetcorn,Sweetcorn,cerealcrop-maize,,corn-sweetcorn
-butter,Butter,dairy,,butter
-buttermilk,Buttermilk,dairy,,buttermilk
-cheese,Cheese,dairy,,cheese
-blue-cheese,Blue Cheese,dairy,,cheese-blue
-camembert-cheese,Camembert Cheese,dairy,,cheese-camembert
-cheddar-cheese,Cheddar Cheese,dairy,,cheese-cheddar
-comte-cheese,Comte Cheese,dairy,,cheese-comte
-cottage-cheese,Cottage Cheese,dairy,,cheese-cottage
-cream-cheese,Cream Cheese,dairy,,cheese-cream
-domiati-cheese,Domiati Cheese,dairy,,cheese-domiati
-emmental-cheese,Emmental Cheese,dairy,,cheese-emmental
-feta-cheese,Feta Cheese,dairy,,cheese-feta
-goat-cheese,Goat Cheese,dairy,,cheese-goat
-gruyere-cheese,Gruyere Cheese,dairy,,cheese-gruyere
-limburger-cheese,Limburger Cheese,dairy,,cheese-limburger
-mozzarella-cheese,Mozzarella Cheese,dairy,,cheese-mozzarella
-munster-cheese,Munster Cheese,dairy,,cheese-munster
-other-cheeses,Other Cheeses,dairy,,cheese-other
-parmesan-cheese,Parmesan Cheese,dairy,,cheese-parmesan
-provolone-cheese,Provolone Cheese,dairy,,cheese-provolone
-romano-cheese,Romano Cheese,dairy,,cheese-romano
-roquefort-cheese,Roquefort Cheese,dairy,,cheese-roquefort
-russian-cheese,Russian Cheese,dairy,,cheese-russia
-sheep-cheese,Sheep Cheese,dairy,,cheese-sheep
-swiss-cheese,Swiss Cheese,dairy,,cheese-swiss
-tilsit-cheese,Tilsit Cheese,dairy,,cheese-tilsit
-dairy-products,Dairy Products,dairy,,dairy-products
-ghee,Ghee,dairy,,ghee
-milk,Milk,dairy,,milk
-milk-fat,Milk Fat,dairy,,milk-fat
-goat-milk,Goat Milk,dairy,,milk-goat
-milk-powder,Milk Powder,dairy,,milk-powder
-sheep-milk,Sheep Milk,dairy,,milk-sheep
-skimmed-milk,Skimmed Milk,dairy,,milk-skimmed
-yogurt,Yogurt,dairy,,yogurt
-achilleas,Achilleas,essentialoil,,achillea
-arar,Arar,essentialoil,,arar
-buchu,Buchu,essentialoil,,buchu
-cajeput,Cajeput,essentialoil,,cajeput
-camphor,Camphor,essentialoil,,camphor
-cascarilla,Cascarilla,essentialoil,,cascarilla
-cedar,Cedar,essentialoil,,cedar
-chamomile,Chamomile,essentialoil,,chamomile
-citronella,Citronella,essentialoil,,citronella-oil
-citrus-peel-oil,Citrus Peel Oil,essentialoil,,citrus-fruitpeeloil
-eucalyptus,Eucalyptus,essentialoil,,eucalyptusoil
-fir,Fir,essentialoil,,fir
-geranium,Geranium,essentialoil,,geranium
-grapefruit-peel-oil,Grapefruit Peel Oil,essentialoil,,grapefruit-peeloil
-grass,Grass,essentialoil,,grass
-hops-oil,Hops Oil,essentialoil,,hops-oil
-hyacinth,Hyacinth,essentialoil,,hyacinth
-hyssop-oil,Hyssop Oil,essentialoil,,hyssopoil
-lemon-grass,Lemon Grass,essentialoil,,grass
-lemon-peel-oil,Lemon Peel Oil,essentialoil,,lemon
-lime-peel-oil,Lime Peel Oil,essentialoil,,lime
-lovage,Lovage,essentialoil,,lovage
-mandarin-orange-peel-oil,Mandarin Orange Peel Oil,essentialoil,,mandarinorange-peeloil
-mastic-gum,Mastic Gum,essentialoil,,mastic
-mentha-oil,Mentha Oil,essentialoil,,menthaoil
-myrrh,Myrrh,essentialoil,,myrrh
-neroli-oil,Neroli Oil,essentialoil,,nerolioil
-orange-oil,Orange Oil,essentialoil,,orange
-orris,Orris,essentialoil,,orris
-clary-sage,Clary Sage,essentialoil,,sage-clarysage
-red-sage,Red Sage,essentialoil,,sage-redsage
-spanish-sage,Spanish Sage,essentialoil,,sage-spanishsage
-sandalwood,Sandalwood,essentialoil,,sandalwood
-sea-buckthorns,Sea Buckthorns,fruit-berry,,seabuckthorn
-sweet-grass,Sweet Grass,essentialoil,,grass
-valerian,Valerian,essentialoil,,valerian
-wattle,Wattle,essentialoil,,wattle
-yarrow,Yarrow,essentialoil,,yarrow
-ylang-ylang,Ylang-ylang,essentialoil,,ylangylang-oil
-clam,Clam,fishseafood-seafood,,clam
-crab,Crab,fishseafood-seafood,,crab
-crayfish,Crayfish,fishseafood-seafood,,crayfish
-kelp,Kelp,fishseafood-seafood,,kelp
-krill,Krill,fishseafood-seafood,,krill
-lobster,Lobster,fishseafood-seafood,,lobster
-mollusc,Mollusc,fishseafood-seafood,,mollusc
-oyster,Oyster,fishseafood-seafood,,oyster
-prawn,Prawn,fishseafood-seafood,,prawn
-scallop,Scallop,fishseafood-seafood,,scallop
-shellfish,Shellfish,fishseafood-seafood,,shellfish
-shrimp,Shrimp,fishseafood-seafood,,shrimp
-trassi,Trassi,fishseafood-seafood,,shrimp-pastedried
-squid,Squid,fishseafood-seafood,,squid
-bonito,Bonito,fishseafood-fish,,bonito
-caviar,Caviar,fishseafood-fish,,caviar
-codfish,Codfish,fishseafood-fish,,codfish
-fish,Fish,fishseafood-fish,,fish
-fatty-fish,Fatty Fish,fishseafood-fish,,fish-fatty
-lean-fish,Lean Fish,fishseafood-fish,,fish-lean
-fish-oil,Fish Oil,fishseafood-fish,,fish-oil
-smoked-fish,Smoked Fish,fishseafood-fish,,fish-smoked
-salmon,Salmon,fishseafood-fish,,salmon
-artichoke,Artichoke,plant,flower,artichoke
-champaca,Champaca,plant,flower,champaca
-jasmine,Jasmine,plant,flower,jasmine
-lavendar,Lavendar,plant,flower,lavendar
-rose,Rose,plant,flower,rose
-apple,Apple,fruit,,apple
-apple-sauce,Apple Sauce,fruit,,apple-sauce
-apricot,Apricot,fruit,,apricot
-avocado,Avocado,fruit,,avocado
-babaco,Babaco,fruit,,babaco
-banana,Banana,fruit,,banana
-beli,Beli,fruit,,beli
-byrsonima-crassifolia,Byrsonima Crassifolia,fruit,,byrsonima-crassifolia
-cashew-apple,Cashew Apple,fruit,,cashewapple
-cherimoya,Cherimoya,fruit,,cherimoya
-coconut,Coconut,fruit,,coconut
-currant,Currant,fruit,,currant
-black-currant,Black Currant,fruit,,currant-black
-red-currant,Red Currant,fruit,,currant-red
-white-currant,White Currant,fruit,,currant-white
-dates,Dates,fruit,,dates
-durian,Durian,fruit,,durian
-elderberry,Elderberry,fruit,,elderberry
-feijoa,Feijoa,fruit,,feijoa
-fig,Fig,fruit,,fig
-grape,Grape,fruit,,grape
-guava,Guava,fruit,,guava
-hogplum,Hogplum,fruit,,hogplum
-jackfruit,Jackfruit,fruit,,jackfruit
-kiwifruit,Kiwifruit,fruit,,kiwi
-litchi,Litchi,fruit,,litchi
-loquat,Loquat,fruit,,loquat
-malay-apple,Malay Apple,fruit,,malayapple
-mango,Mango,fruit,,mango
-melon,Melon,fruit,,melon
-musk-melon,Musk Melon,fruit,,melon-muskmelon
-naranjilla,Naranjilla,fruit,,naranjilla
-orange,Orange,fruit,,orange
-bitter-orange,Bitter Orange,fruit,,orange
-papaya,Papaya,fruit,,papaya
-mountain-papaya,Mountain Papaya,fruit,,papaya
-passionfruit,Passionfruit,fruit,,passionfruit
-yellow-passionfruit,Yellow Passionfruit,fruit,,passionfruit-yellow
-pawpaw,Pawpaw,fruit,,pawpaw
-peach,Peach,fruit,,peach
-pear,Pear,fruit,,pear
-bartlett-pear,Bartlett Pear,fruit,,pear-barlett
-prickly-pear,Prickly Pear,fruit,,pear-prickly
-pepino,Pepino,fruit,,pepino
-pineapple,Pineapple,fruit,,pineapple
-plum,Plum,fruit,,plum
-plumcot,Plumcot,fruit,,plum-plumcothybrid
-pumpkin,Pumpkin,fruit,,pumpkin
-quince,Quince,fruit,,quince
-chinese-quince,Chinese Quince,fruit,,quince-chinese
-raisin,Raisin,fruit,,raisin
-roseapple,Roseapple,fruit,,roseapple
-sapodilla,Sapodilla,fruit,,sapodilla
-soursop,Soursop,fruit,,soursop
-spineless-monkey-orange,Spineless Monkey Orange,fruit,,spinelessmonkeyorange
-starfruit,Starfruit,fruit,,starfruit
-tamarind,Tamarind,fruit,,tamarind
-woodapple,Woodapple,fruit,,woodapple
-berry,Berry,fruit-berry,,berry
-bilberry,Bilberry,fruit-berry,,bilberry
-blackberry,Blackberry,fruit-berry,,blackberry
-blueberry,Blueberry,fruit-berry,,blueberry
-cherry,Cherry,fruit-berry,,cherry
-bitter-cherry,Bitter Cherry,fruit-berry,,cherry-choke
-sour-cherry,Sour Cherry,fruit-berry,,cherry-morello
-wild-cherry,Wild Cherry,fruit-berry,,cherry-sweet
-cloudberry,Cloudberry,fruit-berry,,cloudberry
-cranberry,Cranberry,fruit-berry,,cranberry
-gooseberry,Gooseberry,fruit-berry,,gooseberry
-lingonberry,Lingonberry,fruit-berry,,lingonberry
-loganberry,Loganberry,fruit-berry,,loganberry
-raspberry,Raspberry,fruit-berry,,raspberry
-strawberry,Strawberry,fruit-berry,,strawberry
-strawberry-jam,Strawberry Jam,fruit-berry,,strawberry-jam
-bergamot,Bergamot,fruit-citrus,,bergamot
-citrus-fruits,Citrus Fruits,fruit-citrus,,citrus
-grapefruit,Grapefruit,fruit-citrus,,grapefruit
-kumquat,Kumquat,fruit-citrus,,kumquat
-lemon,Lemon,fruit-citrus,,lemon
-lime,Lime,fruit-citrus,,lime
-mandarin-orange,Mandarin Orange,fruit-citrus,,mandarinorange
-satsuma-orange,Satsuma Orange,fruit-citrus,,satsumamandarin
-tangerine,Tangerine,fruit-citrus,,tangerine
-vanilla,Vanilla,fruit-essence,,vanilla
-mushroom,Mushroom,fungus,,mushroom
-truffle,Truffle,fungus,,truffle
-angelica,Angelica,herb,,angelica
-artemisia,Artemisia,herb,,artemisia
-basil,Basil,herb,,basil
-buckwheat,Buckwheat,herb,,buckwheat
-calamus,Calamus,herb,,calamus
-chervil,Chervil,herb,,chervil
-coriander,Coriander,herb,,coriander
-cornmint,Cornmint,herb,,cornmint
-dill,Dill,herb,,dill
-fennel,Fennel,herb,,fennel
-fenugreek,Fenugreek,herb,,fenugreek
-garlic,Garlic,herb,,garlic
-lemon-balm,Lemon Balm,herb,,lemonbalm
-liqourice,Liqourice,herb,,liquorice
-mint,Mint,herb,,mint
-rhubarb,Rhubarb,herb,,rhubarb
-rosemary,Rosemary,herb,,rosemary
-sage,Sage,herb,,sage
-spearmint,Spearmint,herb,,spearmint-oil
-scotch-spearmint,Scotch Spearmint,herb,,spearmint-scotch
-tarragon,Tarragon,herb,,tarragon
-thyme,Thyme,herb,,thyme
-beef,Beef,protein,meat,beef
-beef-processed,Beef Processed,protein,meat,beef-processed
-chicken,Chicken,protein,meat,chicken
-frankfurter-sausage,Frankfurter Sausage,dish,,frankfurter
-ham,Ham,protein,meat,ham
-lamb,Lamb,protein,meat,lamb
-meat,Meat,protein,meat,meat
-mutton,Mutton,protein,meat,mutton
-pork,Pork,protein,meat,pork
-sukiyaki,Sukiyaki,protein,meat,sukiyaki
-turkey,Turkey,protein,meat,turkey
-almond,Almond,nutseed-nut,,almond
-brazil-nut,Brazil Nut,nutseed-nut,,brazilnut
-cocoa,Cocoa,nutseed-seed,,cocoa
-beans,Beans,nutseed-legume,,beans
-lima-beans,Lima Beans,nutseed-legume,,beans-limabeans
-kidney-beans,Kidney Beans,nutseed-legume,,beans-redkidneybeans
-peanut,Peanut,nutseed-legume,,peanut
-peas,Peas,nutseed-legume,,peas
-soybean,Soybean,nutseed-legume,,soybean
-soybean-oil,Soybean Oil,nutseed-legume,,soybean-oil
-soybean-sauce,Soybean Sauce,plantderivative,,soybean-sauce
-filbert,Filbert,nutseed-nut,,filbert
-hazelnut,Hazelnut,nutseed-nut,,hazelnut
-macadamia-nut,Macadamia Nut,nutseed-nut,,macadamianut
-nuts,Nuts,nutseed-nut,,nuts
-pecans,Pecans,nutseed-nut,,pecans
-walnut,Walnut,nutseed-nut,,walnut
-muskmallow,Muskmallow,nutseed-seed,,muskmallow
-sesame,Sesame,nutseed-seed,,sesame
-allium,Allium,plant,,allium
-alpinia,Alpinia,plant,,alpinia
-ceriman,Ceriman,plant,,ceriman
-chicory,Chicory,plant,,chicory
-hops,Hops,plant,,hops
-laurel,Laurel,plant,,laurel
-myrtle,Myrtle,plant,,myrtle
-olive,Olive,plant,,olive
-pine,Pine,plant,,pine
-sassafras,Sassafras,plant,,sassafras
-tea,Tea,plant,,tea
-fermented-tea,Fermented Tea,plantderivative,,tea-fermented
-tobacco,Tobacco,plant,,tobacco
-watercress,Watercress,plant,,watercress
-creosote,Creosote,plantderivative,,creosote
-honey,Honey,plantderivative,,honey
-macaroni,Macaroni,plantderivative,,macaroni
-mustard-oil,Mustard Oil,plantderivative,,mustard
-peanut-butter,Peanut Butter,plantderivative,,peanut
-peanut-oil,Peanut Oil,plantderivative,,peanut-peanutoil
-rye,Rye,cerealcrop-cereal,,ryeflour
-storax,Storax,plantderivative,,storax
-vinegar,Vinegar,plantderivative,,vinegar
-anise,Anise,spice,,anise
-anise-hyssop,Anise Hyssop,spice,,anise-hyssop
-star-anise,Star Anise,spice,,anise-staranise
-caraway,Caraway,spice,,caraway
-cardamom,Cardamom,spice,,cardamom
-cassia,Cassia,spice,,cassia
-celery,Celery,spice,,celery
-cinnamon,Cinnamon,spice,,cinnamon
-clove,Clove,spice,,clove
-cumin,Cumin,spice,,cumin
-ginger,Ginger,spice,,ginger
-mace,Mace,spice,,mace
-marjoram,Marjoram,spice,,marjoram
-nutmeg,Nutmeg,spice,,nutmeg
-oregano,Oregano,spice,,oregano
-parsley,Parsley,spice,,parsley
-pepper,Pepper,spice,,pepper
-saffron,Saffron,spice,,saffron
-turmeric,Turmeric,spice,,turmeric
-green-beans,Green Beans,vegetable,,beans-greenbeans
-chive,Chive,vegetable,,chive
-endive,Endive,vegetable,,endive
-leek,Leek,vegetable,,leek
-lettuce,Lettuce,vegetable,,lettuce
-okra,Okra,vegetable,,okra
-onion,Onion,vegetable,,onion
-shallot,Shallot,vegetable,,onionshallow
-peppermint,Peppermint,herb,,peppermint
-broccoli,Broccoli,vegetable-cabbage,,broccoli
-brussels-sprout,Brussels Sprout,vegetable-cabbage,,brusselssprout
-cabbage,Cabbage,vegetable-cabbage,,cabbage
-cauliflower,Cauliflower,vegetable-cabbage,,cauliflower
-horseradish,Horseradish,vegetable-cabbage,,horseradish
-mustard,Mustard,vegetable-cabbage,,mustard
-radish,Radish,vegetable-root,,radish
-turnip,Turnip,vegetable-root,,turnip
-kohlrabi,Kohlrabi,vegetable-cabbage,,turnip-kohlrabi
-rutabaga,Rutabaga,vegetable-root,,turnip-rutabaga
-wasabi,Wasabi,vegetable-cabbage,,wasabi
-capsicum,Capsicum,vegetable-fruit,,capsicum
-cherry-pepper,Cherry Pepper,vegetable-fruit,,pimiento
-tomato,Tomato,vegetable-fruit,,tomato
-chayote,Chayote,vegetable-gourd,,gourd
-cucumber,Cucumber,vegetable-gourd,,cucumber
-beetroot,Beetroot,vegetable-root,,beetroot
-carrot,Carrot,vegetable-root,,carrot
-parsnip,Parsnip,vegetable-root,,parsnip
-sweet-potato,Sweet Potato,vegetable-root,,sweetpotato
-asparagus,Asparagus,vegetable-stem,,asparagus
-cassava,Cassava,vegetable-tuber,,cassava
-potato,Potato,vegetable-tuber,,potato
-fried-potato,Fried Potato,bakery,,potato-fried
-allspice,Allspice,spice,,allspice
-asafoetida,Asafoetida,spice,,asafoetida
-ashgourd,Ashgourd,vegetable-gourd,,ashgourd
-bittergourd,Bittergourd,vegetable-gourd,,bittergourd
-bottlegourd,Bottlegourd,vegetable-gourd,,bottlegourd
-canola-oil,Canola Oil,essentialoil,,canola
-carom-seed,Carom Seed,spice,,caromseed
-chard,Chard,vegetable,,chard
-apple-cider-vinegar,Apple Cider Vinegar,plantderivative,,vinegar-cidervinegar
-colocasia,Colocasia,vegetable,,colocasia
-curry-leaf,Curry Leaf,herb,,curryleaf
-drumstick-leaf,Drumstick Leaf,vegetable,,drumstick
-eggplant,Eggplant,vegetable,,eggplant
-flaxseed,Flaxseed,nutseed-seed,,flaxseed
-jalapeno,Jalapeno,spice,,jalapeno
-kenaf,Kenaf,essentialoil,,kenaf
-lotus,Lotus,essentialoil,,lotus
-nigella-seed,Nigella Seed,seed,,nigella
-kewda,Kewda,essentialoil,,kewda
-pomegranate,Pomegranate,fruit,,pomegranate
-poppy-seed,Poppy Seed,spice,,poppy
-spinach,Spinach,vegetable,,spinach
-turkey-berry,Turkey Berry,vegetable-fruit,,turkeyberry
-water-chestnut,Water Chestnut,fruit,,waterchestnut
-white-pepper,White Pepper,spice,,pepper-whitepepper
-garcinia-indica,Garcinia Indica,fruit,,garciniaindica
-cluster-bean,Cluster Bean,nutseed-legume,,beans
-paneer,Paneer,dairy,,paneer
-pigeon-pea,Pigeon Pea,nutseed-legume,,pigeonpea
-basmati-rice,Basmati Rice,cerealcrop-cereal,,ricebasmati
-ricotta-cheese,Ricotta Cheese,dairy,,cheese-ricotta
-silver-linden,Silver Linden,herb,,
-redskin-onion,Redskin Onion,vegetable,,
-lemon-verbena,Lemon Verbena,herb,,
-cashew-nut,Cashew Nut,nutseed-nut,,
-burdock,Burdock,vegetable,,
-borage,Borage,herb,,
-capers,Capers,herb,,
-safflower,Safflower,herb,,
-chestnut,Chestnut,nutseed-nut,,
-chickpea,Chickpea,nutseed-legume,,
-pummelo,Pummelo,fruit-citrus,,
-arabica-coffee,Arabica Coffee,beverage-caffeinated,,
-japanese-persimmon,Japanese Persimmon,fruit,,
-black-crowberry,Black Crowberry,fruit-berry,,
-rocket-salad,Rocket Salad,herb,,
-tartary-buckwheat,Tartary Buckwheat,cerealcrop-cereal,,
-black-huckleberry,Black Huckleberry,fruit-berry,,
-sunflower,Sunflower,plant,flower,
-swamp-cabbage,Swamp Cabbage,vegetable-cabbage,,
-grass-pea,Grass Pea,nutseed-legume,,
-lentils,Lentils,nutseed-legume,,
-garden-cress,Garden Cress,herb,,
-mexican-oregano,Mexican Oregano,herb,,
-lupine,Lupine,plant,,
-medlar,Medlar,fruit,,
-mulberry,Mulberry,fruit-berry,,
-black-mulberry,Black Mulberry,fruit-berry,,
-evening-primrose,Evening Primrose,herb,,
-millet,Millet,nutseed-legume,,
-scarlet-bean,Scarlet Bean,nutseed-legume,,
-pistachio,Pistachio,nutseed-nut,,
-purslane,Purslane,plant,,
-red-raspberry,Red Raspberry,fruit-berry,,
-black-raspberry,Black Raspberry,fruit-berry,,
-sorrel,Sorrel,herb,,
-summer-savory,Summer Savory,herb,,
-winter-savory,Winter Savory,herb,,
-cherry-tomato,Cherry Tomato,fruit-berry,,
-rowanberry,Rowanberry,fruit-berry,,
-sorghum,Sorghum,cerealcrop-cereal,,
-dandelion,Dandelion,plant,flower,
-linden,Linden,herb,,
-small-leaf-linden,Small Leaf Linden,plant,,
-wheat,Wheat,cerealcrop-cereal,,
-sparkleberry,Sparkleberry,fruit-berry,,
-common-verbena,Common Verbena,herb,,
-adzuki-bean,Adzuki Bean,nutseed-legume,,
-gram-bean,Gram Bean,nutseed-legume,,
-mung-bean,Mung Bean,nutseed-legume,,
-climbing-bean,Climbing Bean,nutseed-legume,,
-muscadine-grape,Muscadine Grape,fruit,,
-bayberry,Bayberry,fruit-berry,,
-elliotts-blueberry,Elliott's Blueberry,fruit-berry,,
-canada-blueberry,Canada Blueberry,fruit-berry,,
-buffalo-currant,Buffalo Currant,fruit,,
-deerberry,Deerberry,fruit-berry,,
-ginseng,Ginseng,vegetable-root,,
-longan,Longan,plant,,
-pepper-c-baccatum,Pepper C. Baccatum,vegetable,,
-pepper-c-chinense,Pepper C. Chinense,vegetable,,
-rambutan,Rambutan,fruit,,
-red-rice,Red Rice,cerealcrop-cereal,,
-annual-wild-rice,Annual Wild Rice,cerealcrop-cereal,,
-welsh-onion,Welsh Onion,vegetable,,
-hard-wheat,Hard Wheat,cerealcrop-cereal,,
-triticale,Triticale,cerealcrop-cereal,,
-komatsuna,Komatsuna,vegetable-cabbage,,
-pak-choy,Pak Choy,vegetable-cabbage,,
-jostaberry,Jostaberry,fruit-berry,,
-kai-lan,Kai Lan,vegetable-cabbage,,
-pineappple-sage,Pineappple Sage,herb,,
-skunk-currant,Skunk Currant,fruit,,
-breakfast-cereal,Breakfast Cereal,cerealcrop-cereal,,
-pasta,Pasta,bakery,,
-biscuit,Biscuit,bakery,,
-sourdough,Sourdough,cerealcrop-cereal,,
-spirit,Spirit,beverage-alcoholic,,
-beverage-alcolohic-other,Beverage Alcolohic Other,beverage-alcoholic,,
-abalone,Abalone,fungus,,
-abiyuch,Abiyuch,plant,,
-acerola,Acerola,fruit-berry,,
-acorn,Acorn,nutseed-nut,,
-winter-squash,Winter Squash,fruit,,
-agar,Agar,additive,,
-red-king-crab,Red King Crab,fishseafood-fish,,
-alfalfa,Alfalfa,herb,,
-amaranth,Amaranth,herb,,
-arrowhead,Arrowhead,vegetable-tuber,,
-arrowroot,Arrowroot,vegetable-tuber,,
-atlantic-herring,Atlantic Herring,fishseafood-fish,,
-atlantic-mackerel,Atlantic Mackerel,fishseafood-fish,,
-painted-comber,Painted Comber,fishseafood-fish,,
-atlantic-pollock,Atlantic Pollock,fishseafood-fish,,
-atlantic-wolffish,Atlantic Wolffish,fishseafood-fish,,
-bamboo-shoots,Bamboo Shoots,plant,,
-striped-bass,Striped Bass,fishseafood-fish,,
-beaver,Beaver,protein,meat,
-beech-nut,Beech Nut,nutseed-nut,,
-beluga-whale,Beluga Whale,fishseafood-fish,,
-bison,Bison,protein,meat,
-black-bear,Black Bear,protein,meat,
-alaska-blackfish,Alaska Blackfish,fishseafood-fish,,
-northern-bluefin-tuna,Northern Bluefin Tuna,fishseafood-fish,,
-bluefish,Bluefish,fishseafood-fish,,
-wild-boar,Wild Boar,protein,meat,
-bowhead-whale,Bowhead Whale,fishseafood-fish,,
-breadfruit,Breadfruit,fruit,,
-breadnut-tree-seed,Breadnut Tree Seed,plantderivative,,
-rapini,Rapini,vegetable-cabbage,,
-brown-bear,Brown Bear,protein,meat,
-buffalo,Buffalo,protein,meat,
-burbot,Burbot,fishseafood-fish,,
-giant-butterbur,Giant Butterbur,plant,,
-american-butterfish,American Butterfish,fishseafood-fish,,
-butternut,Butternut,nutseed-nut,,
-butternut-squash,Butternut Squash,fruit,,
-cardoon,Cardoon,plant,,
-caribou,Caribou,protein,meat,
-natal-plum,Natal Plum,fruit,,
-carob,Carob,plant,,
-common-carp,Common Carp,fishseafood-fish,,
-channel-catfish,Channel Catfish,fishseafood-fish,,
-chia,Chia,herb,,
-chinese-chestnut,Chinese Chestnut,nutseed-nut,,
-garland-chrysanthemum,Garland Chrysanthemum,plant,flower,
-cisco,Cisco,fishseafood-fish,,
-nuttall-cockle,Nuttall Cockle,fishseafood-fish,,
-common-octopus,Common Octopus,fishseafood-seafood,,
-corn-salad,Corn Salad,vegetable,,
-cottonseed,Cottonseed,plantderivative,,
-catjang-pea,Catjang Pea,nutseed-legume,,
-squashberry,Squashberry,fruit-berry,,
-atlantic-croaker,Atlantic Croaker,fishseafood-fish,,
-cusk,Cusk,fishseafood-fish,,
-cuttlefish,Cuttlefish,fishseafood-fish,,
-mule-deer,Mule Deer,protein,meat,
-devilfish,Devilfish,fishseafood-fish,,
-dock,Dock,herb,,
-dolphin-fish,Dolphin Fish,fishseafood-fish,,
-freshwater-drum,Freshwater Drum,fishseafood-fish,,
-mallard-duck,Mallard Duck,protein,meat,
-freshwater-eel,Freshwater Eel,fishseafood-fish,,
-elk,Elk,protein,meat,
-emu,Emu,protein,meat,
-oregon-yampah,Oregon Yampah,plant,,
-european-anchovy,European Anchovy,fishseafood-fish,,
-european-chestnut,European Chestnut,nutseed-nut,,
-turbot,Turbot,fishseafood-fish,,
-fireweed,Fireweed,herb,,
-florida-pompano,Florida Pompano,fishseafood-fish,,
-ginkgo-nuts,Ginkgo Nuts,nutseed-nut,,
-greylag-goose,Greylag Goose,protein,meat,
-greenland-halibut,Greenland Halibut,fishseafood-fish,,
-groundcherry,Groundcherry,fruit-berry,,
-grouper,Grouper,fishseafood-fish,,
-haddock,Haddock,fishseafood-fish,,
-hippoglossus,Hippoglossus,fishseafood-fish,,
-horse,Horse,protein,meat,
-hyacinth-bean,Hyacinth Bean,nutseed-legume,,
-irish-moss,Irish Moss,fishseafood-seafood,,
-pacific-jack-mackerel,Pacific Jack Mackerel,fishseafood-fish,,
-japanese-chestnut,Japanese Chestnut,nutseed-legume,,
-jerusalem-artichoke,Jerusalem Artichoke,vegetable-tuber,,
-jujube,Jujube,fruit,,
-jute,Jute,plantderivative,,
-kale,Kale,vegetable-cabbage,,
-king-mackerel,King Mackerel,fishseafood-fish,,
-lambsquarters,Lambsquarters,plant,,
-leather-chiton,Leather Chiton,fishseafood-seafood,,
-common-ling,Common Ling,fishseafood-fish,,
-lingcod,Lingcod,fishseafood-fish,,
-white-lupine,White Lupine,plant,,
-malabar-spinach,Malabar Spinach,vegetable,,
-mammee-apple,Mammee Apple,fruit,,
-purple-mangosteen,Purple Mangosteen,fruit,,
-alpine-sweetvetch,Alpine Sweetvetch,plant,,
-milkfish,Milkfish,fishseafood-fish,,
-monkfish,Monkfish,fishseafood-fish,,
-moose,Moose,protein,meat,
-moth-bean,Moth Bean,nutseed-legume,,
-mountain-yam,Mountain Yam,vegetable-tuber,,
-striped-mullet,Striped Mullet,fishseafood-fish,,
-muskrat,Muskrat,protein,meat,
-new-zealand-spinach,New Zealand Spinach,vegetable,,
-nopal,Nopal,plant,,
-ocean-pout,Ocean Pout,fishseafood-fish,,
-north-pacific-giant-octopus,North Pacific Giant Octopus,fishseafood-seafood,,
-ohelo-berry,Ohelo Berry,fruit-berry,,
-opossum,Opossum,protein,meat,
-ostrich,Ostrich,protein,meat,
-spotted-seal,Spotted Seal,fishseafood-seafood,,
-pacific-herring,Pacific Herring,fishseafood-fish,,
-pacific-rockfish,Pacific Rockfish,fishseafood-fish,,
-common-persimmon,Common Persimmon,fruit,,
-pheasant,Pheasant,protein,meat,
-northern-pike,Northern Pike,fishseafood-fish,,
-pili-nut,Pili Nut,nutseed-nut,,
-colorado-pinyon,Colorado Pinyon,plant,,
-pitanga,Pitanga,fruit-berry,,
-french-plantain,French Plantain,plant,,
-american-pokeweed,American Pokeweed,herb,,
-polar-bear,Polar Bear,protein,meat,
-prairie-turnip,Prairie Turnip,vegetable-cabbage,,
-quinoa,Quinoa,cerealcrop-cereal,,
-european-rabbit,European Rabbit,protein,meat,
-raccoon,Raccoon,protein,meat,
-rainbow-smelt,Rainbow Smelt,fishseafood-fish,,
-rainbow-trout,Rainbow Trout,fishseafood-fish,,
-malabar-plum,Malabar Plum,fruit,,
-rose-hip,Rose Hip,fruit,,
-roselle,Roselle,herb,,
-orange-roughy,Orange Roughy,fishseafood-fish,,
-sablefish,Sablefish,fishseafood-fish,,
-pink-salmon,Pink Salmon,fishseafood-fish,,
-chum-salmon,Chum Salmon,fishseafood-fish,,
-coho-salmon,Coho Salmon,fishseafood-fish,,
-sockeye-salmon,Sockeye Salmon,fishseafood-fish,,
-chinook-salmon,Chinook Salmon,fishseafood-fish,,
-atlantic-salmon,Atlantic Salmon,fishseafood-fish,,
-salmonberry,Salmonberry,fruit-berry,,
-common-salsify,Common Salsify,plant,,
-spanish-mackerel,Spanish Mackerel,fishseafood-fish,,
-pacific-sardine,Pacific Sardine,fishseafood-fish,,
-scup,Scup,fishseafood-fish,,
-sea-cucumber,Sea Cucumber,fishseafood-seafood,,
-steller-sea-lion,Steller Sea Lion,fishseafood-seafood,,
-bearded-seal,Bearded Seal,fishseafood-seafood,,
-ringed-seal,Ringed Seal,fishseafood-seafood,,
-sea-trout,Sea Trout,fishseafood-fish,,
-sesbania-flower,Sesbania Flower,plant,flower,
-american-shad,American Shad,fishseafood-fish,,
-shark,Shark,fishseafood-fish,,
-sheefish,Sheefish,fishseafood-fish,,
-sheepshead,Sheepshead,fishseafood-fish,,
-hedge-mustard,Hedge Mustard,vegetable-cabbage,,
-snapper,Snapper,fishseafood-fish,,
-spelt,Spelt,cerealcrop-cereal,,
-spirulina,Spirulina,additive,,
-squab,Squab,protein,meat,
-squirrel,Squirrel,protein,meat,
-greater-sturgeon,Greater Sturgeon,fishseafood-fish,,
-white-sucker,White Sucker,fishseafood-fish,,
-pumpkinseed-sunfish,Pumpkinseed Sunfish,fishseafood-fish,,
-swordfish,Swordfish,fishseafood-fish,,
-taro,Taro,vegetable-tuber,,
-teff,Teff,herb,,
-tilefish,Tilefish,fishseafood-fish,,
-mexican-groundcherry,Mexican Groundcherry,fruit-berry,,
-towel-gourd,Towel Gourd,vegetable-gourd,,
-salmonidae,Salmonidae,fishseafood-fish,,
-walleye,Walleye,fishseafood-fish,,
-alaska-pollock,Alaska Pollock,fishseafood-fish,,
-whelk,Whelk,fishseafood-seafood,,
-broad-whitefish,Broad Whitefish,fishseafood-fish,,
-whitefish,Whitefish,fishseafood-fish,,
-whiting,Whiting,fishseafood-fish,,
-wild-rice,Wild Rice,cerealcrop-cereal,,
-tea-leaf-willow,Tea Leaf Willow,herb,,
-winged-bean,Winged Bean,nutseed-legume,,
-yam,Yam,vegetable-tuber,,
-jicama,Jicama,vegetable-tuber,,
-yautia,Yautia,plant,,
-yellowfin-tuna,Yellowfin Tuna,fishseafood-fish,,
-yellowtail-amberjack,Yellowtail Amberjack,fishseafood-fish,,
-pollock,Pollock,fishseafood-fish,,
-albacore-tuna,Albacore Tuna,fishseafood-fish,,
-atlantic-halibut,Atlantic Halibut,fishseafood-fish,,
-smelt,Smelt,fishseafood-fish,,
-clupeinae,Clupeinae,fishseafood-fish,,
-spiny-lobster,Spiny Lobster,fishseafood-seafood,,
-black-eyed-pea,Black-eyed Pea,nutseed-legume,,
-deer,Deer,protein,meat,
-percoidei,Percoidei,fishseafood-seafood,,
-perciformes,Perciformes,fishseafood-seafood,,
-rabbit,Rabbit,protein,meat,
-beefalo,Beefalo,protein,meat,
-bivalvia,Bivalvia,fishseafood-seafood,,
-flatfish,Flatfish,fishseafood-fish,,
-walrus,Walrus,fishseafood-seafood,,
-alaska-wild-rhubarb,Alaska Wild Rhubarb,plant,,
-oriental-wheat,Oriental Wheat,cerealcrop-cereal,,
-yardlong-bean,Yardlong Bean,nutseed-legume,,
-great-horned-owl,Great Horned Owl,protein,meat,
-quail,Quail,protein,meat,
-boysenberry,Boysenberry,fruit-berry,,
-rowal,Rowal,plant,,
-jews-ear,Jew's Ear,fungus,,
-shiitake,Shiitake,fungus,,
-purple-laver,Purple Laver,fishseafood-fish,,
-wakame,Wakame,fishseafood-fish,,
-enokitake,Enokitake,fungus,,
-epazote,Epazote,herb,,
-oyster-mushroom,Oyster Mushroom,fungus,,
-cloud-ear-fungus,Cloud Ear Fungus,fungus,,
-maitake,Maitake,fungus,,
-ostrich-fern,Ostrich Fern,plant,,
-spot-croaker,Spot Croaker,fishseafood-fish,,
-sourdock,Sourdock,herb,,
-tinda,Tinda,vegetable-gourd,,
-atlantic-menhaden,Atlantic Menhaden,fishseafood-fish,,
-agave,Agave,plant,,
-narrowleaf-cattail,Narrowleaf Cattail,herb,,
-jellyfish,Jellyfish,fishseafood-seafood,,
-anchovy,Anchovy,fishseafood-fish,,
-blue-whiting,Blue Whiting,fishseafood-fish,,
-carp-bream,Carp Bream,fishseafood-fish,,
-chanterelle,Chanterelle,fungus,,
-sturgeon,Sturgeon,fishseafood-fish,,
-charr,Charr,fishseafood-fish,,
-common-dab,Common Dab,fishseafood-fish,,
-spiny-dogfish,Spiny Dogfish,fishseafood-fish,,
-anatidae,Anatidae,protein,meat,
-anguilliformes,Anguilliformes,fishseafood-fish,,
-true-frog,True Frog,protein,meat,
-garfish,Garfish,fishseafood-fish,,
-gadiformes,Gadiformes,fishseafood-fish,,
-mountain-hare,Mountain Hare,protein,meat,
-lake-trout,Lake Trout,fishseafood-fish,,
-lemon-sole,Lemon Sole,fishseafood-fish,,
-lumpsucker,Lumpsucker,fishseafood-fish,,
-scombridae,Scombridae,fishseafood-fish,,
-norway-haddock,Norway Haddock,fishseafood-fish,,
-norway-pout,Norway Pout,fishseafood-fish,,
-oil-palm,Oil Palm,plant,,
-sago-palm,Sago Palm,plant,,
-persimmon,Persimmon,fruit,,
-pikeperch,Pikeperch,fishseafood-fish,,
-pleuronectidae,Pleuronectidae,fishseafood-fish,,
-rock-ptarmigan,Rock Ptarmigan,protein,meat,
-pacific-ocean-perch,Pacific Ocean Perch,fishseafood-fish,,
-black-salsify,Black Salsify,plant,,
-true-seal,True Seal,fishseafood-seafood,,
-red-algae,Red Algae,fishseafood-seafood,,
-kombu,Kombu,fishseafood-seafood,,
-snail,Snail,protein,meat,
-true-sole,True Sole,fishseafood-fish,,
-catfish,Catfish,fishseafood-fish,,
-thistle,Thistle,plant,,
-common-tuna,Common Tuna,fishseafood-fish,,
-cetacea,Cetacea,fishseafood-fish,,
-columbidae,Columbidae,protein,meat,
-conch,Conch,fishseafood-fish,,
-berry-wine,Berry Wine,beverage-alcoholic,,
-vodka,Vodka,beverage-alcoholic,,
-ice-cream,Ice Cream,dish,,
-vermouth,Vermouth,beverage-alcoholic,,
-madeira-wine,Madeira Wine,beverage-alcoholic,,
-nougat,Nougat,dish,,
-toffee,Toffee,dish,,
-cake,Cake,dish,,
-pizza,Pizza,dish,,
-ymer,Ymer,dairy,,
-other-snack-food,Other Snack Food,dish,,
-pastry,Pastry,dish,,
-dragée,Dragée,dish,,
-chewing-gum,Chewing Gum,dish,,
-marzipan,Marzipan,dish,,
-salad-dressing,Salad Dressing,dish,,
-sauce,Sauce,additive,,
-salt,Salt,additive,,
-cream,Cream,dairy,,
-sugar,Sugar,additive,,
-sausage,Sausage,dish,,
-meatball,Meatball,dish,,
-pate,Pate,dish,,
-sugar-substitute,Sugar Substitute,additive,,
-meat-bouillon,Meat Bouillon,dish,,
-other-meat-product,Other Meat Product,protein,meat,
-whey,Whey,dairy,,
-casein,Casein,additive,,
-fruit-preserve,Fruit Preserve,additive,,
-leavening-agent,Leavening Agent,additive,,
-marshmallow,Marshmallow,bakery,,
-gelatin,Gelatin,additive,,
-water,Water,additive,,
-other-fish-product,Other Fish Product,fishseafood-fish,,
-milk-human,Milk Human,dairy,,
-dumpling,Dumpling,dish,,
-soup,Soup,dish,,
-syrup,Syrup,additive,,
-remoulade,Remoulade,dish,,
-chocolate-spread,Chocolate Spread,plantderivative,,
-fruit-gum,Fruit Gum,dish,,
-meringue,Meringue,bakery,,
-cocoa-butter,Cocoa Butter,plantderivative,,
-cocoa-powder,Cocoa Powder,plantderivative,,
-chocolate,Chocolate,plantderivative,,
-hot-chocolate,Hot Chocolate,beverage,,
-kefir,Kefir,dairy,,
-other-fermented-milk,Other Fermented Milk,dairy,,
-miso,Miso,additive,,
-tofu,Tofu,plantderivative,,
-zwieback,Zwieback,dish,,
-roe,Roe,fishseafood-fish,,
-cichlidae,Cichlidae,fishseafood-fish,,
-icing,Icing,additive,,
-snack-bar,Snack Bar,dish,,
-green-turtle,Green Turtle,protein,meat,
-energy-drink,Energy Drink,beverage,,
-burrito,Burrito,dish,,
-hamburger,Hamburger,dish,,
-chili,Chili,dish,,
-taco,Taco,dish,,
-tortilla,Tortilla,dish,,
-nachos,Nachos,dish,,
-salad,Salad,dish,,
-dulce-de-leche,Dulce De Leche,dairy,,
-topping,Topping,additive,,
-sweet-custard,Sweet Custard,dairy,,
-egg-roll,Egg Roll,dish,,
-heart-of-palm,Heart Of Palm,vegetable,,
-potato-chip,Potato Chip,bakery,,
-tortilla-chip,Tortilla Chip,bakery,,
-corn-chip,Corn Chip,bakery,,
-hibiscus-tea,Hibiscus Tea,beverage,,
-stew,Stew,dish,,
-gelatin-dessert,Gelatin Dessert,additive,,
-junket,Junket,dairy,,
-falafel,Falafel,dish,,
-frybread,Frybread,dish,,
-other-frozen-dessert,Other Frozen Dessert,dish,,
-lasagna,Lasagna,dish,,
-morchella,Morchella,fungus,,
-pancake,Pancake,dish,,
-pectin,Pectin,additive,,
-pudding,Pudding,dish,,
-waffle,Waffle,dish,,
-soy-milk,Soy Milk,beverage,,
-meatloaf,Meatloaf,dish,,
-cocktail,Cocktail,beverage,,
-couscous,Couscous,dish,,
-bulgur,Bulgur,grain,cereal,
-coffee-mocha,Coffee Mocha,beverage-caffeinated,,
-chimichanga,Chimichanga,dish,,
-semolina,Semolina,grain,cereal,
-tapioca-pearl,Tapioca Pearl,vegetable-tuber,,
-tostada,Tostada,dish,,
-quesadilla,Quesadilla,dish,,
-baked-potato,Baked Potato,dish,,
-hot-dog,Hot Dog,dish,,
-spread,Spread,additive,,
-enchilada,Enchilada,dish,,
-nutritional-drink,Nutritional Drink,beverage,,
-other-sandwich,Other Sandwich,dish,,
-ketchup,Ketchup,additive,,
-breakfast-sandwich,Breakfast Sandwich,dish,,
-adobo,Adobo,dish,,
-macaroni-and-cheese,Macaroni And Cheese,dish,,
-horned-melon,Horned Melon,fruit,,
-hushpuppy,Hushpuppy,dish,,
-fruit-juice,Fruit Juice,beverage,,
-relish,Relish,dish,,
-fruit-salad,Fruit Salad,dish,,
-soy-yogurt,Soy Yogurt,plantderivative,,
-vegetarian-food,Vegetarian Food,dish,,
-cold-cut,Cold Cut,dish,,
-mixed-nuts,Mixed Nuts,nutseed-nut,,
-babassu-palm,Babassu Palm,plant,,
-cupuau,Cupuau,fruit,,
-shea-tree,Shea Tree,plant,,
-oil-seed-camellia,Oil-seed Camellia,plant,,
-ucuhuba,Ucuhuba,plant,,
-phyllo-dough,Phyllo Dough,bakery,,
-cooking-oil,Cooking Oil,additive,,
-pie-crust,Pie Crust,bakery,,
-pie,Pie,dish,,
-shortening,Shortening,additive,,
-soy-cream,Soy Cream,dish,,
-ice-cream-cone,Ice Cream Cone,dish,,
-molasses,Molasses,additive,,
-nance,Nance,fruit,,
-natto,Natto,dish,,
-ravioli,Ravioli,dish,,
-scrapple,Scrapple,dish,,
-other-pasta-dish,Other Pasta Dish,dish,,
-succotash,Succotash,dish,,
-tamale,Tamale,dish,,
-rice-cake,Rice Cake,dish,,
-tree-fern,Tree Fern,plant,,
-evaporated-milk,Evaporated Milk,dairy,,
-flour,Flour,cerealcrop-cereal,,
-akutaq,Akutaq,dish,,
-pita-bread,Pita Bread,bakery,,
-focaccia,Focaccia,bakery,,
-bagel,Bagel,bakery,,
-other-bread-product,Other Bread Product,bakery,,
-piki-bread,Piki Bread,bakery,,
-french-toast,French Toast,bakery,,
-oat-bread,Oat Bread,bakery,,
-potato-bread,Potato Bread,bakery,,
-cornbread,Cornbread,cerealcrop-maize,,
-corn-grits,Corn Grits,cerealcrop-maize,,
-multigrain-bread,Multigrain Bread,bakery,,
-rice-bread,Rice Bread,bakery,,
-pan-dulce,Pan Dulce,bakery,,
-raisin-bread,Raisin Bread,bakery,,
-wonton-wrapper,Wonton Wrapper,bakery,,
-trail-mix,Trail Mix,dish,,
-greenthread-tea,Greenthread Tea,beverage,,
-vegetable-juice,Vegetable Juice,beverage,,
-horchata,Horchata,beverage,,
-soft-drink,Soft Drink,beverage,,
-milkshake,Milkshake,beverage,,
-chocolate-mousse,Chocolate Mousse,bakery,,
-pupusa,Pupusa,dish,,
-empanada,Empanada,dish,,
-arepa,Arepa,dish,,
-ascidians,Ascidians,fishseafood-seafood,,
-gefilte-fish,Gefilte Fish,dish,,
-yellow-pond-lily,Yellow Pond Lily,plant,,
-fish-burger,Fish Burger,dish,,
-other-dish,Other Dish,dish,,
-pot-pie,Pot Pie,dish,,
-stuffing,Stuffing,additive,,
-fudge,Fudge,bakery,,
-candy-bar,Candy Bar,bakery,,
-condensed-milk,Condensed Milk,dairy,,
-margarine,Margarine,additive,,
-margarine-like-spread,Margarine Like Spread,additive,,
-hummus,Hummus,dish,,
-potato-puffs,Potato Puffs,dish,,
-potato-gratin,Potato Gratin,dish,,
-chinese-bayberry,Chinese Bayberry,fruit-berry,,
-green-zucchini,Green Zucchini,vegetable,,
-yellow-zucchini,Yellow Zucchini,vegetable,,
-saskatoon-berry,Saskatoon Berry,fruit-berry,,
-nanking-cherry,Nanking Cherry,fruit-berry,,
-japanese-pumpkin,Japanese Pumpkin,fruit,,
-guinea-hen,Guinea Hen,protein,meat,
-cucurbita,Cucurbita,vegetable-gourd,,
+id,name,category,subcategory,aliases,generic_profile,idf_norm
+bakery-products,Bakery Products,prepared,Bakery & Snacks,,false,7.718551
+bread,Bread,prepared,Bakery & Snacks,,false,19.330438
+rye-bread,Rye Bread,prepared,Bakery & Snacks,,false,13.349606
+wheaten-bread,Wheaten Bread,prepared,Bakery & Snacks,,false,20.692311
+white-bread,White Bread,prepared,Bakery & Snacks,,false,13.804551
+wholewheat-bread,Wholewheat Bread,prepared,Bakery & Snacks,,false,23.110533
+wort,Wort,beverage,,,false,23.163464
+arrack,Arrack,alcohol,,,false,5.691514
+beer,Beer,alcohol,,,false,55.565192
+bantu-beer,Bantu Beer,alcohol,,,false,12.165678
+brandy,Brandy,alcohol,,,false,19.160077
+anise-brandy,Anise Brandy,alcohol,,,false,19.288885
+apple-brandy,Apple Brandy,alcohol,,,false,25.311177
+armagnac-brandy,Armagnac Brandy,alcohol,,,false,19.288885
+blackberry-brandy,Blackberry Brandy,alcohol,,,false,19.515019
+cherry-brandy,Cherry Brandy,alcohol,,,false,19.752906
+cognac-brandy,Cognac Brandy,alcohol,,,false,46.711003
+papaya-brandy,Papaya Brandy,alcohol,,,false,19.742763
+pear-brandy,Pear Brandy,alcohol,,,false,23.827532
+plum-brandy,Plum Brandy,alcohol,,,false,26.03706
+raspberry-brandy,Raspberry Brandy,alcohol,,,false,20.26995
+weinbrand-brandy,Weinbrand Brandy,alcohol,,,false,21.282225
+gin,Gin,alcohol,,,false,7.454094
+rum,Rum,alcohol,,,false,46.146031
+whisky,Whisky,alcohol,,,false,29.400896
+bourbon-whisky,Bourbon Whisky,alcohol,,,false,30.729476
+canadian-whisky,Canadian Whisky,alcohol,,,false,29.374384
+finnish-whisky,Finnish Whisky,alcohol,,,false,31.053908
+japanese-whisky,Japanese Whisky,alcohol,,,false,31.596528
+malt-whisky,Malt Whisky,alcohol,,,false,35.629952
+scotch-whisky,Scotch Whisky,alcohol,,,false,32.859775
+wine,Wine,alcohol,,,false,33.740335
+bilberry-wine,Bilberry Wine,alcohol,,,false,31.993223
+botrytized-wine,Botrytized Wine,alcohol,,,false,33.003419
+champagne,Champagne,alcohol,,,false,31.393446
+cider,Cider,alcohol,,,false,30.626827
+plum-wine,Plum Wine,alcohol,,,false,31.584995
+port-wine,Port Wine,alcohol,,,false,34.855253
+red-wine,Red Wine,alcohol,,,false,39.459006
+rose-wine,Rose Wine,alcohol,,,false,32.896606
+sake,Sake,alcohol,,,false,16.485855
+sherry,Sherry,alcohol,,,false,42.773676
+sparkling-wine,Sparkling Wine,alcohol,,,false,34.759493
+strawberry-wine,Strawberry Wine,alcohol,,,false,32.525172
+white-wine,White Wine,alcohol,,,false,50.180092
+coffee,Coffee,beverage,Caffeinated,,false,69.0029
+mate,Mate,beverage,Caffeinated,,false,20.210154
+black-tea,Black Tea,beverage,Caffeinated,,false,39.602282
+green-tea,Green Tea,beverage,Caffeinated,,false,24.630517
+roibos-tea,Roibos Tea,beverage,Caffeinated,tea rooibos,false,14.456785
+barley,Barley,grain,,,false,25.556218
+crispbread,Crispbread,grain,,,false,12.700034
+malt,Malt,grain,,,false,34.50465
+oats,Oats,grain,,,false,31.089622
+rice,Rice,grain,,,false,33.740933
+corn,Corn,grain,Maize,,false,38.940716
+corn-oil,Corn Oil,grain,Maize,,false,17.425339
+popcorn,Popcorn,grain,Maize,,false,20.441653
+sweetcorn,Sweetcorn,grain,Maize,,false,17.374131
+butter,Butter,dairy,,,false,35.423275
+buttermilk,Buttermilk,dairy,,,false,10.785554
+cheese,Cheese,dairy,,,false,26.581972
+blue-cheese,Blue Cheese,dairy,,,false,36.799022
+camembert-cheese,Camembert Cheese,dairy,,,false,31.49681
+cheddar-cheese,Cheddar Cheese,dairy,,,false,33.302287
+comte-cheese,Comte Cheese,dairy,,,false,31.314238
+cottage-cheese,Cottage Cheese,dairy,,,false,27.411685
+cream-cheese,Cream Cheese,dairy,,,false,27.154036
+domiati-cheese,Domiati Cheese,dairy,,,false,26.695797
+emmental-cheese,Emmental Cheese,dairy,,,false,26.680139
+feta-cheese,Feta Cheese,dairy,,,false,27.048042
+goat-cheese,Goat Cheese,dairy,,,false,28.357924
+gruyere-cheese,Gruyere Cheese,dairy,,,false,32.737044
+limburger-cheese,Limburger Cheese,dairy,,,false,27.176381
+mozzarella-cheese,Mozzarella Cheese,dairy,,,false,28.269331
+munster-cheese,Munster Cheese,dairy,,,false,26.545027
+other-cheeses,Other Cheeses,dairy,,cheese other,false,29.019249
+parmesan-cheese,Parmesan Cheese,dairy,,,false,37.450642
+provolone-cheese,Provolone Cheese,dairy,,,false,30.563294
+romano-cheese,Romano Cheese,dairy,,,false,29.485218
+roquefort-cheese,Roquefort Cheese,dairy,,,false,26.655265
+russian-cheese,Russian Cheese,dairy,,cheese russia,false,28.373342
+sheep-cheese,Sheep Cheese,dairy,,,false,28.055201
+swiss-cheese,Swiss Cheese,dairy,,,false,31.097633
+tilsit-cheese,Tilsit Cheese,dairy,,,false,26.766912
+dairy-products,Dairy Products,dairy,,,false,11.978257
+ghee,Ghee,dairy,,,false,4.007333
+milk,Milk,dairy,,,false,32.442865
+milk-fat,Milk Fat,dairy,,,false,16.828339
+goat-milk,Goat Milk,dairy,,,false,5.935665
+milk-powder,Milk Powder,dairy,,,false,13.649579
+sheep-milk,Sheep Milk,dairy,,,false,5.339793
+skimmed-milk,Skimmed Milk,dairy,,,false,12.950941
+yogurt,Yogurt,dairy,,,false,13.342049
+achilleas,Achilleas,botanical,Essential Oil,,false,2.681663
+arar,Arar,botanical,Essential Oil,,false,14.955045
+buchu,Buchu,botanical,Essential Oil,,false,21.689474
+cajeput,Cajeput,botanical,Essential Oil,,false,7.431023
+camphor,Camphor,botanical,Essential Oil,,false,11.262042
+cascarilla,Cascarilla,botanical,Essential Oil,,false,7.325498
+cedar,Cedar,botanical,Essential Oil,,false,4.643322
+chamomile,Chamomile,botanical,Essential Oil,,false,37.948768
+citronella,Citronella,botanical,Essential Oil,,false,15.13882
+citrus-peel-oil,Citrus Peel Oil,botanical,Essential Oil,citrus fruitpeeloil,false,21.610062
+eucalyptus,Eucalyptus,botanical,Essential Oil,,false,22.665962
+fir,Fir,botanical,Essential Oil,,false,4.104789
+geranium,Geranium,botanical,Essential Oil,,false,21.869405
+grapefruit-peel-oil,Grapefruit Peel Oil,botanical,Essential Oil,,false,13.523292
+grass,Grass,botanical,Essential Oil,,false,2.126832
+hops-oil,Hops Oil,botanical,Essential Oil,,false,33.581815
+hyacinth,Hyacinth,botanical,Essential Oil,,false,9.934489
+hyssop-oil,Hyssop Oil,botanical,Essential Oil,,false,31.58193
+lemon-grass,Lemon Grass,botanical,Essential Oil,,false,21.198749
+lemon-peel-oil,Lemon Peel Oil,botanical,Essential Oil,,false,23.560812
+lime-peel-oil,Lime Peel Oil,botanical,Essential Oil,,false,15.413571
+lovage,Lovage,botanical,Essential Oil,,false,31.507607
+mandarin-orange-peel-oil,Mandarin Orange Peel Oil,botanical,Essential Oil,,false,17.62347
+mastic-gum,Mastic Gum,botanical,Essential Oil,,false,24.194391
+mentha-oil,Mentha Oil,botanical,Essential Oil,,false,23.353265
+myrrh,Myrrh,botanical,Essential Oil,,false,3.569966
+neroli-oil,Neroli Oil,botanical,Essential Oil,,false,9.054803
+orange-oil,Orange Oil,botanical,Essential Oil,,false,21.766347
+orris,Orris,botanical,Essential Oil,,false,10.219889
+clary-sage,Clary Sage,botanical,Essential Oil,,false,18.429548
+red-sage,Red Sage,botanical,Essential Oil,,false,6.892009
+spanish-sage,Spanish Sage,botanical,Essential Oil,,false,8.852515
+sandalwood,Sandalwood,botanical,Essential Oil,,false,3.809579
+sea-buckthorns,Sea Buckthorns,fruit,Berry,,true,18.149779
+sweet-grass,Sweet Grass,botanical,Essential Oil,,false,14.572447
+valerian,Valerian,botanical,Essential Oil,,false,15.550357
+wattle,Wattle,botanical,Essential Oil,,false,10.716865
+yarrow,Yarrow,botanical,Essential Oil,,false,2.028362
+ylang-ylang,Ylang-ylang,botanical,Essential Oil,,false,15.825887
+clam,Clam,seafood,Shellfish & Other,,false,21.894277
+crab,Crab,seafood,Shellfish & Other,,false,15.469689
+crayfish,Crayfish,seafood,Shellfish & Other,,false,14.668828
+kelp,Kelp,seafood,Shellfish & Other,,true,13.06493
+krill,Krill,seafood,Shellfish & Other,,false,17.403733
+lobster,Lobster,seafood,Shellfish & Other,,false,4.815879
+mollusc,Mollusc,seafood,Shellfish & Other,,false,11.171838
+oyster,Oyster,seafood,Shellfish & Other,,false,13.566523
+prawn,Prawn,seafood,Shellfish & Other,,false,4.537961
+scallop,Scallop,seafood,Shellfish & Other,,false,16.859068
+shellfish,Shellfish,seafood,Shellfish & Other,,false,7.229946
+shrimp,Shrimp,seafood,Shellfish & Other,,false,27.699296
+trassi,Trassi,seafood,Shellfish & Other,shrimp pastedried,false,16.428462
+squid,Squid,seafood,Shellfish & Other,,false,12.099092
+bonito,Bonito,seafood,Fish,,false,29.830517
+caviar,Caviar,seafood,Fish,,false,15.119235
+codfish,Codfish,seafood,Fish,,false,5.683654
+fish,Fish,seafood,Fish,,false,20.669753
+fatty-fish,Fatty Fish,seafood,Fish,,false,19.035565
+lean-fish,Lean Fish,seafood,Fish,,false,14.552673
+fish-oil,Fish Oil,seafood,Fish,,false,15.071313
+smoked-fish,Smoked Fish,seafood,Fish,,false,12.681609
+salmon,Salmon,seafood,Fish,,false,8.179275
+artichoke,Artichoke,botanical,Flower,,true,14.250398
+champaca,Champaca,botanical,Flower,,false,14.286882
+jasmine,Jasmine,botanical,Flower,,false,17.143913
+lavendar,Lavendar,botanical,Flower,,false,23.910619
+rose,Rose,botanical,Flower,,false,11.8455
+apple,Apple,fruit,,,false,52.905855
+apple-sauce,Apple Sauce,fruit,,,false,4.761105
+apricot,Apricot,fruit,,,false,35.259789
+avocado,Avocado,fruit,,,false,20.746894
+babaco,Babaco,fruit,,,false,18.551114
+banana,Banana,fruit,,,false,38.734582
+beli,Beli,fruit,,,false,8.421803
+byrsonima-crassifolia,Byrsonima Crassifolia,fruit,,,false,5.454252
+cashew-apple,Cashew Apple,fruit,,,false,7.071305
+cherimoya,Cherimoya,fruit,,,false,31.066555
+coconut,Coconut,fruit,,,false,27.258702
+currant,Currant,fruit,,,false,17.764842
+black-currant,Black Currant,fruit,,,false,37.81087
+red-currant,Red Currant,fruit,,,false,22.897501
+white-currant,White Currant,fruit,,,false,17.764842
+dates,Dates,fruit,,,true,11.33517
+durian,Durian,fruit,,,false,30.911751
+elderberry,Elderberry,fruit,,,false,28.734881
+feijoa,Feijoa,fruit,,,true,17.014819
+fig,Fig,fruit,,,false,28.229195
+grape,Grape,fruit,,,false,47.730446
+guava,Guava,fruit,,,false,46.36907
+hogplum,Hogplum,fruit,,,true,14.013106
+jackfruit,Jackfruit,fruit,,,true,15.997929
+kiwifruit,Kiwifruit,fruit,,,false,25.46844
+litchi,Litchi,fruit,,,false,19.902586
+loquat,Loquat,fruit,,,false,20.042309
+malay-apple,Malay Apple,fruit,,,false,7.010235
+mango,Mango,fruit,,,false,40.84614
+melon,Melon,fruit,,,false,40.846857
+musk-melon,Musk Melon,fruit,,,false,25.431177
+naranjilla,Naranjilla,fruit,,,true,17.249373
+orange,Orange,fruit,,,false,46.778145
+bitter-orange,Bitter Orange,fruit,,,false,15.990414
+papaya,Papaya,fruit,,,false,44.467925
+mountain-papaya,Mountain Papaya,fruit,,,false,26.76364
+passionfruit,Passionfruit,fruit,,,false,44.445435
+yellow-passionfruit,Yellow Passionfruit,fruit,,,false,28.440892
+pawpaw,Pawpaw,fruit,,,false,18.0782
+peach,Peach,fruit,,,false,36.00825
+pear,Pear,fruit,,,false,26.548071
+bartlett-pear,Bartlett Pear,fruit,,pear barlett,false,24.183779
+prickly-pear,Prickly Pear,fruit,,,false,21.951439
+pepino,Pepino,fruit,,,false,11.520604
+pineapple,Pineapple,fruit,,,false,43.248277
+plum,Plum,fruit,,,false,34.181066
+plumcot,Plumcot,fruit,,,false,16.176234
+pumpkin,Pumpkin,fruit,,,true,13.586292
+quince,Quince,fruit,,,false,25.886254
+chinese-quince,Chinese Quince,fruit,,,false,20.885106
+raisin,Raisin,fruit,,,false,11.506609
+roseapple,Roseapple,fruit,,,true,15.655706
+sapodilla,Sapodilla,fruit,,,true,15.214918
+soursop,Soursop,fruit,,,false,23.089682
+spineless-monkey-orange,Spineless Monkey Orange,fruit,,,false,16.721341
+starfruit,Starfruit,fruit,,,false,36.73166
+tamarind,Tamarind,fruit,,,false,28.282668
+woodapple,Woodapple,fruit,,,false,9.113611
+berry,Berry,fruit,Berry,,false,14.744505
+bilberry,Bilberry,fruit,Berry,,false,30.127866
+blackberry,Blackberry,fruit,Berry,,false,27.518395
+blueberry,Blueberry,fruit,Berry,,false,26.992272
+cherry,Cherry,fruit,Berry,,true,16.443228
+bitter-cherry,Bitter Cherry,fruit,Berry,cherry choke,true,16.007617
+sour-cherry,Sour Cherry,fruit,Berry,cherry morello,false,24.188923
+wild-cherry,Wild Cherry,fruit,Berry,cherry sweet,false,12.147634
+cloudberry,Cloudberry,fruit,Berry,,true,17.564457
+cranberry,Cranberry,fruit,Berry,,false,32.451764
+gooseberry,Gooseberry,fruit,Berry,,false,20.421156
+lingonberry,Lingonberry,fruit,Berry,,false,21.278859
+loganberry,Loganberry,fruit,Berry,,true,16.280565
+raspberry,Raspberry,fruit,Berry,,false,35.453993
+strawberry,Strawberry,fruit,Berry,,false,48.54034
+strawberry-jam,Strawberry Jam,fruit,Berry,,false,16.497289
+bergamot,Bergamot,fruit,Citrus,,false,15.8983
+citrus-fruits,Citrus Fruits,fruit,Citrus,,false,19.475222
+grapefruit,Grapefruit,fruit,Citrus,,false,32.904451
+kumquat,Kumquat,fruit,Citrus,,false,29.268733
+lemon,Lemon,fruit,Citrus,,false,40.031943
+lime,Lime,fruit,Citrus,,false,30.949964
+mandarin-orange,Mandarin Orange,fruit,Citrus,,false,35.941448
+satsuma-orange,Satsuma Orange,fruit,Citrus,satsumamandarin,false,8.618568
+tangerine,Tangerine,fruit,Citrus,,false,14.670034
+vanilla,Vanilla,fruit,Essence,,false,33.126026
+mushroom,Mushroom,fungus,,,false,45.397458
+truffle,Truffle,fungus,,,false,11.627502
+angelica,Angelica,herb,,,true,18.677765
+artemisia,Artemisia,herb,,,false,21.817892
+basil,Basil,herb,,,false,43.952856
+buckwheat,Buckwheat,herb,,,false,26.801699
+calamus,Calamus,herb,,,false,15.248402
+chervil,Chervil,herb,,,true,14.227418
+coriander,Coriander,herb,,,false,37.943047
+cornmint,Cornmint,herb,,,false,33.115053
+dill,Dill,herb,,,false,39.209725
+fennel,Fennel,herb,,,false,26.904646
+fenugreek,Fenugreek,herb,,,false,20.38717
+garlic,Garlic,herb,,,false,34.318768
+lemon-balm,Lemon Balm,herb,,,false,36.896776
+liqourice,Liqourice,herb,,liquorice,false,20.713378
+mint,Mint,herb,,,false,34.079178
+rhubarb,Rhubarb,herb,,,true,16.931451
+rosemary,Rosemary,herb,,,false,41.705858
+sage,Sage,herb,,,false,31.675094
+spearmint,Spearmint,herb,,,false,50.151049
+scotch-spearmint,Scotch Spearmint,herb,,,false,24.044466
+tarragon,Tarragon,herb,,,false,28.624062
+thyme,Thyme,herb,,,false,34.285475
+beef,Beef,meat,,,false,33.78913
+beef-processed,Beef Processed,meat,,,false,59.991305
+chicken,Chicken,meat,,,false,42.239896
+frankfurter-sausage,Frankfurter Sausage,prepared,Dish,,false,6.838273
+ham,Ham,meat,,,false,8.297494
+lamb,Lamb,meat,,,false,23.422294
+meat,Meat,meat,,,false,21.056198
+mutton,Mutton,meat,,,false,23.884499
+pork,Pork,meat,,,false,49.508378
+sukiyaki,Sukiyaki,meat,,,false,7.3371
+turkey,Turkey,meat,,,false,13.466356
+almond,Almond,nut-seed,Nut,,false,22.426509
+brazil-nut,Brazil Nut,nut-seed,Nut,,true,13.765066
+cocoa,Cocoa,nut-seed,Seed,,false,55.550484
+beans,Beans,nut-seed,Legume,,false,28.283981
+lima-beans,Lima Beans,nut-seed,Legume,,false,27.791355
+kidney-beans,Kidney Beans,nut-seed,Legume,,false,27.31044
+peanut,Peanut,nut-seed,Legume,,false,41.032651
+peas,Peas,nut-seed,Legume,,false,28.588189
+soybean,Soybean,nut-seed,Legume,,false,41.169541
+soybean-oil,Soybean Oil,nut-seed,Legume,,false,8.433416
+soybean-sauce,Soybean Sauce,pantry,Plant Derivative,,false,14.227479
+filbert,Filbert,nut-seed,Nut,,false,35.827869
+hazelnut,Hazelnut,nut-seed,Nut,,true,16.431909
+macadamia-nut,Macadamia Nut,nut-seed,Nut,,true,13.896096
+nuts,Nuts,nut-seed,Nut,,false,5.395517
+pecans,Pecans,nut-seed,Nut,,false,21.767872
+walnut,Walnut,nut-seed,Nut,,false,24.338993
+muskmallow,Muskmallow,nut-seed,Seed,,false,6.840547
+sesame,Sesame,nut-seed,Seed,,false,21.689345
+allium,Allium,botanical,Plant,,false,13.685684
+alpinia,Alpinia,botanical,Plant,,false,3.344039
+ceriman,Ceriman,botanical,Plant,,false,5.088182
+chicory,Chicory,botanical,Plant,,true,17.045832
+hops,Hops,botanical,Plant,,false,15.885554
+laurel,Laurel,botanical,Plant,,false,42.056848
+myrtle,Myrtle,botanical,Plant,,false,16.934287
+olive,Olive,botanical,Plant,,false,25.899221
+pine,Pine,botanical,Plant,,false,18.383316
+sassafras,Sassafras,botanical,Plant,,false,6.320592
+tea,Tea,botanical,Plant,,false,70.714076
+fermented-tea,Fermented Tea,pantry,Plant Derivative,,false,12.325684
+tobacco,Tobacco,botanical,Plant,,false,24.912373
+watercress,Watercress,botanical,Plant,,true,14.09135
+creosote,Creosote,pantry,Plant Derivative,,false,10.944475
+honey,Honey,pantry,Plant Derivative,,false,23.465776
+macaroni,Macaroni,pantry,Plant Derivative,,false,5.71867
+mustard-oil,Mustard Oil,pantry,Plant Derivative,,false,6.555027
+peanut-butter,Peanut Butter,pantry,Plant Derivative,,false,10.089681
+peanut-oil,Peanut Oil,pantry,Plant Derivative,,false,11.214393
+rye,Rye,grain,,,true,10.918103
+storax,Storax,pantry,Plant Derivative,,false,6.840547
+vinegar,Vinegar,pantry,Plant Derivative,,false,18.382366
+anise,Anise,spice,,,false,28.834219
+anise-hyssop,Anise Hyssop,spice,,,false,8.809247
+star-anise,Star Anise,spice,,,false,29.357582
+caraway,Caraway,spice,,,false,14.553476
+cardamom,Cardamom,spice,,,false,31.954339
+cassia,Cassia,spice,,,false,26.126161
+celery,Celery,spice,,,false,45.421278
+cinnamon,Cinnamon,spice,,,false,36.505134
+clove,Clove,spice,,,false,37.668612
+cumin,Cumin,spice,,,false,29.613407
+ginger,Ginger,spice,,,false,50.60272
+mace,Mace,spice,,,false,11.708611
+marjoram,Marjoram,spice,,,false,35.898173
+nutmeg,Nutmeg,spice,,,false,32.136923
+oregano,Oregano,spice,,,false,39.316269
+parsley,Parsley,spice,,,false,32.81452
+pepper,Pepper,spice,,,false,46.834596
+saffron,Saffron,spice,,,false,21.148172
+turmeric,Turmeric,spice,,,false,23.498427
+green-beans,Green Beans,vegetable,,,false,30.141874
+chive,Chive,vegetable,,,false,25.748209
+endive,Endive,vegetable,,,true,17.019784
+leek,Leek,vegetable,,,false,22.350406
+lettuce,Lettuce,vegetable,,,false,24.487793
+okra,Okra,vegetable,,,false,19.294618
+onion,Onion,vegetable,,,false,43.01343
+shallot,Shallot,vegetable,,onionshallow,true,16.554975
+peppermint,Peppermint,herb,,,false,49.426779
+broccoli,Broccoli,vegetable,Brassica,,false,22.147713
+brussels-sprout,Brussels Sprout,vegetable,Brassica,,true,17.921803
+cabbage,Cabbage,vegetable,Brassica,,false,34.879254
+cauliflower,Cauliflower,vegetable,Brassica,,false,19.356346
+horseradish,Horseradish,vegetable,Brassica,,true,25.691298
+mustard,Mustard,vegetable,Brassica,,false,24.758735
+radish,Radish,vegetable,Root,,true,18.47131
+turnip,Turnip,vegetable,Root,,true,13.167856
+kohlrabi,Kohlrabi,vegetable,Brassica,,false,28.495163
+rutabaga,Rutabaga,vegetable,Root,,true,16.938011
+wasabi,Wasabi,vegetable,Brassica,,true,15.285207
+capsicum,Capsicum,vegetable,Fruiting Vegetable,,false,43.740443
+cherry-pepper,Cherry Pepper,vegetable,Fruiting Vegetable,pimiento,false,8.985987
+tomato,Tomato,vegetable,Fruiting Vegetable,,false,51.059203
+chayote,Chayote,vegetable,Gourd & Squash,gourd,true,8.790576
+cucumber,Cucumber,vegetable,Gourd & Squash,,false,24.007033
+beetroot,Beetroot,vegetable,Root,,false,21.194326
+carrot,Carrot,vegetable,Root,,false,35.270403
+parsnip,Parsnip,vegetable,Root,,false,21.644087
+sweet-potato,Sweet Potato,vegetable,Root,,true,11.4742
+asparagus,Asparagus,vegetable,Stem,,false,31.263307
+cassava,Cassava,vegetable,Tuber,,true,11.370988
+potato,Potato,vegetable,Tuber,,false,51.273718
+fried-potato,Fried Potato,prepared,Bakery & Snacks,,false,31.231619
+allspice,Allspice,spice,,,false,33.898799
+asafoetida,Asafoetida,spice,,,false,30.237981
+ashgourd,Ashgourd,vegetable,Gourd & Squash,,true,9.428122
+bittergourd,Bittergourd,vegetable,Gourd & Squash,,false,23.64894
+bottlegourd,Bottlegourd,vegetable,Gourd & Squash,,true,24.722305
+canola-oil,Canola Oil,botanical,Essential Oil,,false,35.437374
+carom-seed,Carom Seed,spice,,,false,30.712799
+chard,Chard,vegetable,,,true,11.445282
+apple-cider-vinegar,Apple Cider Vinegar,pantry,Plant Derivative,vinegar cidervinegar,false,14.082846
+colocasia,Colocasia,vegetable,,,false,30.561855
+curry-leaf,Curry Leaf,herb,,,false,26.076139
+drumstick-leaf,Drumstick Leaf,vegetable,,,false,43.031801
+eggplant,Eggplant,vegetable,,,false,28.381025
+flaxseed,Flaxseed,nut-seed,Seed,,false,28.964546
+jalapeno,Jalapeno,spice,,,false,4.007333
+kenaf,Kenaf,botanical,Essential Oil,,false,33.951474
+lotus,Lotus,botanical,Essential Oil,,false,47.154968
+nigella-seed,Nigella Seed,nut-seed,Seed,,false,24.444568
+kewda,Kewda,botanical,Essential Oil,,false,19.68745
+pomegranate,Pomegranate,fruit,,,false,21.424178
+poppy-seed,Poppy Seed,spice,,,false,24.116684
+spinach,Spinach,vegetable,,,false,27.640485
+turkey-berry,Turkey Berry,vegetable,Fruiting Vegetable,,false,24.304807
+water-chestnut,Water Chestnut,fruit,,,true,16.677089
+white-pepper,White Pepper,spice,,,false,13.586231
+garcinia-indica,Garcinia Indica,fruit,,,false,11.172784
+cluster-bean,Cluster Bean,nut-seed,Legume,beans,false,18.137895
+paneer,Paneer,dairy,,,false,22.83944
+pigeon-pea,Pigeon Pea,nut-seed,Legume,,true,16.733432
+basmati-rice,Basmati Rice,grain,,ricebasmati,false,20.40136
+ricotta-cheese,Ricotta Cheese,dairy,,,false,21.019202
+silver-linden,Silver Linden,herb,,,true,8.685326
+redskin-onion,Redskin Onion,vegetable,,,true,11.088249
+lemon-verbena,Lemon Verbena,herb,,,true,8.254263
+cashew-nut,Cashew Nut,nut-seed,Nut,,true,11.814972
+burdock,Burdock,vegetable,,,true,15.883825
+borage,Borage,herb,,,true,8.787857
+capers,Capers,herb,,,true,11.836781
+safflower,Safflower,herb,,,false,26.987147
+chestnut,Chestnut,nut-seed,Nut,,true,9.961707
+chickpea,Chickpea,nut-seed,Legume,,true,12.313528
+pummelo,Pummelo,fruit,Citrus,,true,15.277851
+arabica-coffee,Arabica Coffee,beverage,Caffeinated,,false,10.454499
+japanese-persimmon,Japanese Persimmon,fruit,,,true,10.88326
+black-crowberry,Black Crowberry,fruit,Berry,,true,8.430866
+rocket-salad,Rocket Salad,herb,,,false,18.650879
+tartary-buckwheat,Tartary Buckwheat,grain,,,true,8.254263
+black-huckleberry,Black Huckleberry,fruit,Berry,,true,8.430866
+sunflower,Sunflower,botanical,Flower,,false,26.879929
+swamp-cabbage,Swamp Cabbage,vegetable,Brassica,,true,8.264163
+grass-pea,Grass Pea,nut-seed,Legume,,true,8.254263
+lentils,Lentils,nut-seed,Legume,,true,12.449236
+garden-cress,Garden Cress,herb,,,true,14.396288
+mexican-oregano,Mexican Oregano,herb,,,true,12.871713
+lupine,Lupine,botanical,Plant,,true,8.254263
+medlar,Medlar,fruit,,,true,10.133012
+mulberry,Mulberry,fruit,Berry,,true,8.905922
+black-mulberry,Black Mulberry,fruit,Berry,,true,8.788565
+evening-primrose,Evening Primrose,herb,,,true,8.430866
+millet,Millet,nut-seed,Legume,,true,8.371554
+scarlet-bean,Scarlet Bean,nut-seed,Legume,,true,9.127569
+pistachio,Pistachio,nut-seed,Nut,,true,10.960822
+purslane,Purslane,botanical,Plant,,true,9.102071
+red-raspberry,Red Raspberry,fruit,Berry,,false,19.652684
+black-raspberry,Black Raspberry,fruit,Berry,,true,9.143981
+sorrel,Sorrel,herb,,,true,9.126694
+summer-savory,Summer Savory,herb,,,false,18.654655
+winter-savory,Winter Savory,herb,,,false,23.682195
+cherry-tomato,Cherry Tomato,fruit,Berry,,true,8.960132
+rowanberry,Rowanberry,fruit,Berry,,true,8.796515
+sorghum,Sorghum,grain,,,true,8.291694
+dandelion,Dandelion,botanical,Flower,,true,11.406287
+linden,Linden,herb,,,true,17.586018
+small-leaf-linden,Small Leaf Linden,botanical,Plant,,true,10.720351
+wheat,Wheat,grain,,,true,13.209969
+sparkleberry,Sparkleberry,fruit,Berry,,true,8.254263
+common-verbena,Common Verbena,herb,,,true,10.720351
+adzuki-bean,Adzuki Bean,nut-seed,Legume,,true,8.982615
+gram-bean,Gram Bean,nut-seed,Legume,,true,9.260977
+mung-bean,Mung Bean,nut-seed,Legume,,true,10.581951
+climbing-bean,Climbing Bean,nut-seed,Legume,,true,8.254263
+muscadine-grape,Muscadine Grape,fruit,,,true,8.254263
+bayberry,Bayberry,fruit,Berry,,true,8.254263
+elliotts-blueberry,Elliott's Blueberry,fruit,Berry,,true,8.254263
+canada-blueberry,Canada Blueberry,fruit,Berry,,true,8.254263
+buffalo-currant,Buffalo Currant,fruit,,,true,8.254263
+deerberry,Deerberry,fruit,Berry,,true,8.254263
+ginseng,Ginseng,vegetable,Root,,true,8.254263
+longan,Longan,botanical,Plant,,true,8.264163
+pepper-c-baccatum,Pepper C. Baccatum,vegetable,,,true,8.254263
+pepper-c-chinense,Pepper C. Chinense,vegetable,,,true,8.254263
+rambutan,Rambutan,fruit,,,true,8.264163
+red-rice,Red Rice,grain,,,true,8.254263
+annual-wild-rice,Annual Wild Rice,grain,,,true,8.254263
+welsh-onion,Welsh Onion,vegetable,,,true,8.44056
+hard-wheat,Hard Wheat,grain,,,true,8.523601
+triticale,Triticale,grain,,,true,8.264163
+komatsuna,Komatsuna,vegetable,Brassica,,true,8.264163
+pak-choy,Pak Choy,vegetable,Brassica,,true,8.545734
+jostaberry,Jostaberry,fruit,Berry,,true,8.254263
+kai-lan,Kai Lan,vegetable,Brassica,,true,8.430866
+pineappple-sage,Pineappple Sage,herb,,,true,8.254263
+skunk-currant,Skunk Currant,fruit,,,true,8.254263
+breakfast-cereal,Breakfast Cereal,grain,,,true,8.371554
+pasta,Pasta,prepared,Bakery & Snacks,,true,8.371554
+biscuit,Biscuit,prepared,Bakery & Snacks,,true,8.371554
+sourdough,Sourdough,grain,,,true,8.254263
+spirit,Spirit,alcohol,,,false,4.970823
+beverage-alcolohic-other,Beverage Alcolohic Other,alcohol,,,true,0.477015
+abalone,Abalone,fungus,,,true,8.264163
+abiyuch,Abiyuch,botanical,Plant,,true,8.254263
+acerola,Acerola,fruit,Berry,,true,8.264163
+acorn,Acorn,nut-seed,Nut,,true,8.264163
+winter-squash,Winter Squash,fruit,,,true,8.264163
+agar,Agar,pantry,Additive,,true,8.264163
+red-king-crab,Red King Crab,seafood,Fish,,true,0.477015
+alfalfa,Alfalfa,herb,,,true,10.097301
+amaranth,Amaranth,herb,,,true,8.291694
+arrowhead,Arrowhead,vegetable,Tuber,,true,8.264163
+arrowroot,Arrowroot,vegetable,Tuber,,true,8.694736
+atlantic-herring,Atlantic Herring,seafood,Fish,,true,8.264163
+atlantic-mackerel,Atlantic Mackerel,seafood,Fish,,true,0.477015
+painted-comber,Painted Comber,seafood,Fish,,true,0.826645
+atlantic-pollock,Atlantic Pollock,seafood,Fish,,true,0.477015
+atlantic-wolffish,Atlantic Wolffish,seafood,Fish,,true,1.419179
+bamboo-shoots,Bamboo Shoots,botanical,Plant,,true,8.371554
+striped-bass,Striped Bass,seafood,Fish,,true,0.477015
+beaver,Beaver,meat,,,true,0.795
+beech-nut,Beech Nut,nut-seed,Nut,,true,8.264163
+beluga-whale,Beluga Whale,seafood,Fish,,true,1.042988
+bison,Bison,meat,,,true,1.042988
+black-bear,Black Bear,meat,,,true,0.404396
+alaska-blackfish,Alaska Blackfish,seafood,Fish,,true,0.404396
+northern-bluefin-tuna,Northern Bluefin Tuna,seafood,Fish,,true,0.477015
+bluefish,Bluefish,seafood,Fish,,true,0.477015
+wild-boar,Wild Boar,meat,,,true,0.795
+bowhead-whale,Bowhead Whale,seafood,Fish,,true,0.404396
+breadfruit,Breadfruit,fruit,,,true,8.44056
+breadnut-tree-seed,Breadnut Tree Seed,pantry,Plant Derivative,,true,8.264163
+rapini,Rapini,vegetable,Brassica,,true,8.291694
+brown-bear,Brown Bear,meat,,,true,0.795
+buffalo,Buffalo,meat,,,true,0.826645
+burbot,Burbot,seafood,Fish,,true,8.371554
+giant-butterbur,Giant Butterbur,botanical,Plant,,true,11.19865
+american-butterfish,American Butterfish,seafood,Fish,,true,8.264163
+butternut,Butternut,nut-seed,Nut,,true,8.264163
+butternut-squash,Butternut Squash,fruit,,,true,8.264163
+cardoon,Cardoon,botanical,Plant,,true,10.29985
+caribou,Caribou,meat,,,true,1.042988
+natal-plum,Natal Plum,fruit,,,true,8.264163
+carob,Carob,botanical,Plant,,true,9.617035
+common-carp,Common Carp,seafood,Fish,,true,0.477015
+channel-catfish,Channel Catfish,seafood,Fish,,true,0.826645
+chia,Chia,herb,,,true,8.291694
+chinese-chestnut,Chinese Chestnut,nut-seed,Nut,,true,8.264163
+garland-chrysanthemum,Garland Chrysanthemum,botanical,Flower,,true,8.264163
+cisco,Cisco,seafood,Fish,,true,0.477015
+nuttall-cockle,Nuttall Cockle,seafood,Fish,,true,0.404396
+common-octopus,Common Octopus,seafood,Shellfish & Other,,true,1.419179
+corn-salad,Corn Salad,vegetable,,,true,8.264163
+cottonseed,Cottonseed,pantry,Plant Derivative,,true,15.555554
+catjang-pea,Catjang Pea,nut-seed,Legume,,true,8.264163
+squashberry,Squashberry,fruit,Berry,,true,8.264163
+atlantic-croaker,Atlantic Croaker,seafood,Fish,,true,0.477015
+cusk,Cusk,seafood,Fish,,true,0.477015
+cuttlefish,Cuttlefish,seafood,Fish,,true,0.477015
+mule-deer,Mule Deer,meat,,,true,0.477015
+devilfish,Devilfish,seafood,Fish,,true,8.264163
+dock,Dock,herb,,,true,8.264163
+dolphin-fish,Dolphin Fish,seafood,Fish,,true,0.477015
+freshwater-drum,Freshwater Drum,seafood,Fish,,true,0.477015
+mallard-duck,Mallard Duck,meat,,,true,0.795
+freshwater-eel,Freshwater Eel,seafood,Fish,,true,0.477015
+elk,Elk,meat,,,true,0.826645
+emu,Emu,meat,,,true,0.826645
+oregon-yampah,Oregon Yampah,botanical,Plant,,true,8.264163
+european-anchovy,European Anchovy,seafood,Fish,,true,0.477015
+european-chestnut,European Chestnut,nut-seed,Nut,,true,8.44056
+turbot,Turbot,seafood,Fish,,true,1.419179
+fireweed,Fireweed,herb,,,true,8.264163
+florida-pompano,Florida Pompano,seafood,Fish,,true,0.477015
+ginkgo-nuts,Ginkgo Nuts,nut-seed,Nut,,false,21.10668
+greylag-goose,Greylag Goose,meat,,,true,1.555169
+greenland-halibut,Greenland Halibut,seafood,Fish,,true,1.419179
+groundcherry,Groundcherry,fruit,Berry,,true,8.371554
+grouper,Grouper,seafood,Fish,,true,0.477015
+haddock,Haddock,seafood,Fish,,true,1.419179
+hippoglossus,Hippoglossus,seafood,Fish,,true,0.826645
+horse,Horse,meat,,,true,1.419179
+hyacinth-bean,Hyacinth Bean,nut-seed,Legume,,true,8.264163
+irish-moss,Irish Moss,seafood,Shellfish & Other,,true,8.264163
+pacific-jack-mackerel,Pacific Jack Mackerel,seafood,Fish,,true,0.477015
+japanese-chestnut,Japanese Chestnut,nut-seed,Legume,,true,8.264163
+jerusalem-artichoke,Jerusalem Artichoke,vegetable,Tuber,,true,8.371554
+jujube,Jujube,fruit,,,true,8.264163
+jute,Jute,pantry,Plant Derivative,,true,8.264163
+kale,Kale,vegetable,Brassica,,true,8.371554
+king-mackerel,King Mackerel,seafood,Fish,,true,0.477015
+lambsquarters,Lambsquarters,botanical,Plant,,true,9.502857
+leather-chiton,Leather Chiton,seafood,Shellfish & Other,,true,0.477015
+common-ling,Common Ling,seafood,Fish,,true,1.419179
+lingcod,Lingcod,seafood,Fish,,true,0.477015
+white-lupine,White Lupine,botanical,Plant,,true,8.938738
+malabar-spinach,Malabar Spinach,vegetable,,,true,8.44056
+mammee-apple,Mammee Apple,fruit,,,true,8.264163
+purple-mangosteen,Purple Mangosteen,fruit,,,true,8.871659
+alpine-sweetvetch,Alpine Sweetvetch,botanical,Plant,,true,8.264163
+milkfish,Milkfish,seafood,Fish,,true,0.477015
+monkfish,Monkfish,seafood,Fish,,true,0.477015
+moose,Moose,meat,,,true,0.795
+moth-bean,Moth Bean,nut-seed,Legume,,true,8.264163
+mountain-yam,Mountain Yam,vegetable,Tuber,,true,8.264163
+striped-mullet,Striped Mullet,seafood,Fish,,true,0.477015
+muskrat,Muskrat,meat,,,true,0.477015
+new-zealand-spinach,New Zealand Spinach,vegetable,,,true,8.264163
+nopal,Nopal,botanical,Plant,,true,8.264163
+ocean-pout,Ocean Pout,seafood,Fish,,true,0.477015
+north-pacific-giant-octopus,North Pacific Giant Octopus,seafood,Shellfish & Other,,true,0.477015
+ohelo-berry,Ohelo Berry,fruit,Berry,,true,8.264163
+opossum,Opossum,meat,,,true,0.795
+ostrich,Ostrich,meat,,,true,1.042988
+spotted-seal,Spotted Seal,seafood,Shellfish & Other,,true,0.826645
+pacific-herring,Pacific Herring,seafood,Fish,,true,0.477015
+pacific-rockfish,Pacific Rockfish,seafood,Fish,,true,0.826645
+common-persimmon,Common Persimmon,fruit,,,true,11.221345
+pheasant,Pheasant,meat,,,true,1.555169
+northern-pike,Northern Pike,seafood,Fish,,true,1.419179
+pili-nut,Pili Nut,nut-seed,Nut,,true,8.264163
+colorado-pinyon,Colorado Pinyon,botanical,Plant,,true,8.264163
+pitanga,Pitanga,fruit,Berry,,true,9.521941
+french-plantain,French Plantain,botanical,Plant,,true,14.618015
+american-pokeweed,American Pokeweed,herb,,,true,9.017443
+polar-bear,Polar Bear,meat,,,true,0.477015
+prairie-turnip,Prairie Turnip,vegetable,Brassica,,true,8.264163
+quinoa,Quinoa,grain,,,true,8.291694
+european-rabbit,European Rabbit,meat,,,true,0.795
+raccoon,Raccoon,meat,,,true,0.795
+rainbow-smelt,Rainbow Smelt,seafood,Fish,,true,0.477015
+rainbow-trout,Rainbow Trout,seafood,Fish,,true,1.419179
+malabar-plum,Malabar Plum,fruit,,,true,8.264163
+rose-hip,Rose Hip,fruit,,,true,8.906668
+roselle,Roselle,herb,,,true,16.648104
+orange-roughy,Orange Roughy,seafood,Fish,,true,0.826645
+sablefish,Sablefish,seafood,Fish,,true,0.477015
+pink-salmon,Pink Salmon,seafood,Fish,,true,1.042988
+chum-salmon,Chum Salmon,seafood,Fish,,true,1.042988
+coho-salmon,Coho Salmon,seafood,Fish,,true,0.826645
+sockeye-salmon,Sockeye Salmon,seafood,Fish,,true,1.042988
+chinook-salmon,Chinook Salmon,seafood,Fish,,true,1.042988
+atlantic-salmon,Atlantic Salmon,seafood,Fish,,true,1.042988
+salmonberry,Salmonberry,fruit,Berry,,true,8.523601
+common-salsify,Common Salsify,botanical,Plant,,true,8.264163
+spanish-mackerel,Spanish Mackerel,seafood,Fish,,true,0.477015
+pacific-sardine,Pacific Sardine,seafood,Fish,,true,0.795
+scup,Scup,seafood,Fish,,true,0.477015
+sea-cucumber,Sea Cucumber,seafood,Shellfish & Other,,true,0.404396
+steller-sea-lion,Steller Sea Lion,seafood,Shellfish & Other,,false,0.252997
+bearded-seal,Bearded Seal,seafood,Shellfish & Other,,true,1.042988
+ringed-seal,Ringed Seal,seafood,Shellfish & Other,,true,0.404396
+sea-trout,Sea Trout,seafood,Fish,,true,0.477015
+sesbania-flower,Sesbania Flower,botanical,Flower,,true,8.264163
+american-shad,American Shad,seafood,Fish,,true,0.477015
+shark,Shark,seafood,Fish,,true,0.477015
+sheefish,Sheefish,seafood,Fish,,true,1.042988
+sheepshead,Sheepshead,seafood,Fish,,true,0.477015
+hedge-mustard,Hedge Mustard,vegetable,Brassica,,true,8.264163
+snapper,Snapper,seafood,Fish,,true,0.477015
+spelt,Spelt,grain,,,true,8.291694
+spirulina,Spirulina,pantry,Additive,,true,8.264163
+squab,Squab,meat,,,true,1.419179
+squirrel,Squirrel,meat,,,true,0.795
+greater-sturgeon,Greater Sturgeon,seafood,Fish,,true,0.477015
+white-sucker,White Sucker,seafood,Fish,,true,0.477015
+pumpkinseed-sunfish,Pumpkinseed Sunfish,seafood,Fish,,true,0.477015
+swordfish,Swordfish,seafood,Fish,,true,0.826645
+taro,Taro,vegetable,Tuber,,true,8.264163
+teff,Teff,herb,,,true,8.291694
+tilefish,Tilefish,seafood,Fish,,true,0.477015
+mexican-groundcherry,Mexican Groundcherry,fruit,Berry,,true,8.264163
+towel-gourd,Towel Gourd,vegetable,Gourd & Squash,,true,9.68435
+salmonidae,Salmonidae,seafood,Fish,,true,1.419179
+walleye,Walleye,seafood,Fish,,true,0.477015
+alaska-pollock,Alaska Pollock,seafood,Fish,,true,0.826645
+whelk,Whelk,seafood,Shellfish & Other,,true,0.477015
+broad-whitefish,Broad Whitefish,seafood,Fish,,true,0.404396
+whitefish,Whitefish,seafood,Fish,,true,1.555169
+whiting,Whiting,seafood,Fish,,true,1.419179
+wild-rice,Wild Rice,grain,,,true,8.264163
+tea-leaf-willow,Tea Leaf Willow,herb,,,true,8.254263
+winged-bean,Winged Bean,nut-seed,Legume,,true,8.264163
+yam,Yam,vegetable,Tuber,,true,8.371554
+jicama,Jicama,vegetable,Tuber,,true,8.264163
+yautia,Yautia,botanical,Plant,,true,8.264163
+yellowfin-tuna,Yellowfin Tuna,seafood,Fish,,true,0.826645
+yellowtail-amberjack,Yellowtail Amberjack,seafood,Fish,,true,0.477015
+pollock,Pollock,seafood,Fish,,true,1.360343
+albacore-tuna,Albacore Tuna,seafood,Fish,,true,0.477015
+atlantic-halibut,Atlantic Halibut,seafood,Fish,,true,1.360343
+smelt,Smelt,seafood,Fish,,true,0.786978
+clupeinae,Clupeinae,seafood,Fish,,true,1.419179
+spiny-lobster,Spiny Lobster,seafood,Shellfish & Other,,true,0.477015
+black-eyed-pea,Black-eyed Pea,nut-seed,Legume,,true,9.136523
+deer,Deer,meat,,,true,1.042988
+percoidei,Percoidei,seafood,Shellfish & Other,,true,0.477015
+perciformes,Perciformes,seafood,Shellfish & Other,,true,1.419179
+rabbit,Rabbit,meat,,,true,1.555169
+beefalo,Beefalo,meat,,,true,0.477015
+bivalvia,Bivalvia,seafood,Shellfish & Other,,true,0.826645
+flatfish,Flatfish,seafood,Fish,,true,1.419179
+walrus,Walrus,seafood,Shellfish & Other,,true,0.404396
+alaska-wild-rhubarb,Alaska Wild Rhubarb,botanical,Plant,,true,8.264163
+oriental-wheat,Oriental Wheat,grain,,,true,8.291694
+yardlong-bean,Yardlong Bean,nut-seed,Legume,,true,8.264163
+great-horned-owl,Great Horned Owl,meat,,,true,8.254263
+quail,Quail,meat,,,true,0.795
+boysenberry,Boysenberry,fruit,Berry,,true,8.264163
+rowal,Rowal,botanical,Plant,,true,8.254263
+jews-ear,Jew's Ear,fungus,,,true,8.264163
+shiitake,Shiitake,fungus,,,true,11.583555
+purple-laver,Purple Laver,seafood,Fish,,true,8.264163
+wakame,Wakame,seafood,Fish,,true,8.605015
+enokitake,Enokitake,fungus,,,true,8.291694
+epazote,Epazote,herb,,,true,8.264163
+oyster-mushroom,Oyster Mushroom,fungus,,,true,8.291694
+cloud-ear-fungus,Cloud Ear Fungus,fungus,,,true,8.264163
+maitake,Maitake,fungus,,,true,8.291694
+ostrich-fern,Ostrich Fern,botanical,Plant,,true,8.264163
+spot-croaker,Spot Croaker,seafood,Fish,,true,0.477015
+sourdock,Sourdock,herb,,,true,8.264163
+tinda,Tinda,vegetable,Gourd & Squash,,true,8.264163
+atlantic-menhaden,Atlantic Menhaden,seafood,Fish,,true,0.477015
+agave,Agave,botanical,Plant,,true,8.264163
+narrowleaf-cattail,Narrowleaf Cattail,herb,,,true,8.264163
+jellyfish,Jellyfish,seafood,Shellfish & Other,,true,0.477015
+anchovy,Anchovy,seafood,Fish,,true,1.360343
+blue-whiting,Blue Whiting,seafood,Fish,,true,1.360343
+carp-bream,Carp Bream,seafood,Fish,,true,1.360343
+chanterelle,Chanterelle,fungus,,,true,8.371554
+sturgeon,Sturgeon,seafood,Fish,,true,1.360343
+charr,Charr,seafood,Fish,,true,1.360343
+common-dab,Common Dab,seafood,Fish,,true,1.360343
+spiny-dogfish,Spiny Dogfish,seafood,Fish,,true,1.360343
+anatidae,Anatidae,meat,,,true,1.360343
+anguilliformes,Anguilliformes,seafood,Fish,,true,1.360343
+true-frog,True Frog,meat,,,true,1.419179
+garfish,Garfish,seafood,Fish,,true,1.360343
+gadiformes,Gadiformes,seafood,Fish,,true,1.360343
+mountain-hare,Mountain Hare,meat,,,true,1.360343
+lake-trout,Lake Trout,seafood,Fish,,true,1.360343
+lemon-sole,Lemon Sole,seafood,Fish,,true,1.360343
+lumpsucker,Lumpsucker,seafood,Fish,,true,1.360343
+scombridae,Scombridae,seafood,Fish,,true,1.360343
+norway-haddock,Norway Haddock,seafood,Fish,,true,1.360343
+norway-pout,Norway Pout,seafood,Fish,,true,1.360343
+oil-palm,Oil Palm,botanical,Plant,,true,8.371554
+sago-palm,Sago Palm,botanical,Plant,,true,8.254263
+persimmon,Persimmon,fruit,,,true,8.361781
+pikeperch,Pikeperch,seafood,Fish,,true,1.360343
+pleuronectidae,Pleuronectidae,seafood,Fish,,true,1.360343
+rock-ptarmigan,Rock Ptarmigan,meat,,,true,1.360343
+pacific-ocean-perch,Pacific Ocean Perch,seafood,Fish,,true,1.360343
+black-salsify,Black Salsify,botanical,Plant,,true,8.361781
+true-seal,True Seal,seafood,Shellfish & Other,,false,1.180988
+red-algae,Red Algae,seafood,Shellfish & Other,,true,8.361781
+kombu,Kombu,seafood,Shellfish & Other,,true,8.361781
+snail,Snail,meat,,,true,1.419179
+true-sole,True Sole,seafood,Fish,,true,1.360343
+catfish,Catfish,seafood,Fish,,true,1.419179
+thistle,Thistle,botanical,Plant,,true,8.361781
+common-tuna,Common Tuna,seafood,Fish,,true,1.555169
+cetacea,Cetacea,seafood,Fish,,true,1.360343
+columbidae,Columbidae,meat,,,true,0.795
+conch,Conch,seafood,Fish,,true,8.264163
+berry-wine,Berry Wine,alcohol,,,false,4.754231
+vodka,Vodka,alcohol,,,true,1.419179
+ice-cream,Ice Cream,prepared,Dish,,true,1.555169
+vermouth,Vermouth,alcohol,,,true,1.360343
+madeira-wine,Madeira Wine,alcohol,,,false,1.180988
+nougat,Nougat,prepared,Dish,,true,1.419179
+toffee,Toffee,prepared,Dish,,true,1.360343
+cake,Cake,prepared,Dish,,true,1.042988
+pizza,Pizza,prepared,Dish,,true,1.555169
+ymer,Ymer,dairy,,,true,1.360343
+other-snack-food,Other Snack Food,prepared,Dish,,true,1.555169
+pastry,Pastry,prepared,Dish,,true,1.555169
+dragée,Dragée,prepared,Dish,,false,1.180988
+chewing-gum,Chewing Gum,prepared,Dish,,false,1.248307
+marzipan,Marzipan,prepared,Dish,,true,1.360343
+salad-dressing,Salad Dressing,prepared,Dish,,true,1.555169
+sauce,Sauce,pantry,Additive,,true,1.555169
+salt,Salt,pantry,Additive,,true,1.419179
+cream,Cream,dairy,,,true,1.555169
+sugar,Sugar,pantry,Additive,,true,1.555169
+sausage,Sausage,prepared,Dish,,true,1.555169
+meatball,Meatball,prepared,Dish,,true,1.360343
+pate,Pate,prepared,Dish,,true,1.555169
+sugar-substitute,Sugar Substitute,pantry,Additive,,true,1.419179
+meat-bouillon,Meat Bouillon,prepared,Dish,,true,1.360343
+other-meat-product,Other Meat Product,meat,,,true,1.419179
+whey,Whey,dairy,,,true,1.419179
+casein,Casein,pantry,Additive,,true,1.360343
+fruit-preserve,Fruit Preserve,pantry,Additive,,true,1.419179
+leavening-agent,Leavening Agent,pantry,Additive,,true,1.555169
+marshmallow,Marshmallow,prepared,Bakery & Snacks,,false,1.248307
+gelatin,Gelatin,pantry,Additive,,true,1.360343
+water,Water,pantry,Additive,,true,1.419179
+other-fish-product,Other Fish Product,seafood,Fish,,true,1.555169
+milk-human,Milk Human,dairy,,,true,1.419179
+dumpling,Dumpling,prepared,Dish,,false,1.180988
+soup,Soup,prepared,Dish,,true,1.555169
+syrup,Syrup,pantry,Additive,,true,1.419179
+remoulade,Remoulade,prepared,Dish,,true,1.360343
+chocolate-spread,Chocolate Spread,pantry,Plant Derivative,,true,1.419179
+fruit-gum,Fruit Gum,prepared,Dish,,true,1.360343
+meringue,Meringue,prepared,Bakery & Snacks,,true,1.360343
+cocoa-butter,Cocoa Butter,pantry,Plant Derivative,,true,1.419179
+cocoa-powder,Cocoa Powder,pantry,Plant Derivative,,false,5.452632
+chocolate,Chocolate,pantry,Plant Derivative,,false,7.243981
+hot-chocolate,Hot Chocolate,beverage,,,false,6.504208
+kefir,Kefir,dairy,,,true,1.360343
+other-fermented-milk,Other Fermented Milk,dairy,,,true,1.360343
+miso,Miso,pantry,Additive,,false,4.424794
+tofu,Tofu,pantry,Plant Derivative,,false,4.470267
+zwieback,Zwieback,prepared,Dish,,true,0.826645
+roe,Roe,seafood,Fish,,true,0.477015
+cichlidae,Cichlidae,seafood,Fish,,true,1.042988
+icing,Icing,pantry,Additive,,true,1.042988
+snack-bar,Snack Bar,prepared,Dish,,true,1.042988
+green-turtle,Green Turtle,meat,,,true,0.477015
+energy-drink,Energy Drink,beverage,,,true,0.795
+burrito,Burrito,prepared,Dish,,true,1.042988
+hamburger,Hamburger,prepared,Dish,,true,1.042988
+chili,Chili,prepared,Dish,,true,0.826645
+taco,Taco,prepared,Dish,,true,1.042988
+tortilla,Tortilla,prepared,Dish,,true,1.042988
+nachos,Nachos,prepared,Dish,,true,1.042988
+salad,Salad,prepared,Dish,,true,0.826645
+dulce-de-leche,Dulce De Leche,dairy,,,true,0.826645
+topping,Topping,pantry,Additive,,true,1.042988
+sweet-custard,Sweet Custard,dairy,,,true,1.042988
+egg-roll,Egg Roll,prepared,Dish,,true,1.042988
+heart-of-palm,Heart Of Palm,vegetable,,,true,0.477015
+potato-chip,Potato Chip,prepared,Bakery & Snacks,,true,1.042988
+tortilla-chip,Tortilla Chip,prepared,Bakery & Snacks,,true,1.042988
+corn-chip,Corn Chip,prepared,Bakery & Snacks,,true,1.042988
+hibiscus-tea,Hibiscus Tea,beverage,,,true,0.477015
+stew,Stew,prepared,Dish,,true,1.042988
+gelatin-dessert,Gelatin Dessert,pantry,Additive,,true,1.555169
+junket,Junket,dairy,,,true,0.477015
+falafel,Falafel,prepared,Dish,,true,0.477015
+frybread,Frybread,prepared,Dish,,true,0.786978
+other-frozen-dessert,Other Frozen Dessert,prepared,Dish,,true,1.042988
+lasagna,Lasagna,prepared,Dish,,true,1.042988
+morchella,Morchella,fungus,,,true,0.786978
+pancake,Pancake,prepared,Dish,,true,1.042988
+pectin,Pectin,pantry,Additive,,true,0.477015
+pudding,Pudding,prepared,Dish,,true,1.042988
+waffle,Waffle,prepared,Dish,,true,0.826645
+soy-milk,Soy Milk,beverage,,,false,4.470267
+meatloaf,Meatloaf,prepared,Dish,,true,1.042988
+cocktail,Cocktail,beverage,,,true,0.477015
+couscous,Couscous,prepared,Dish,,true,0.477015
+bulgur,Bulgur,grain,,,true,0.795
+coffee-mocha,Coffee Mocha,beverage,Caffeinated,,true,0.477015
+chimichanga,Chimichanga,prepared,Dish,,true,0.477015
+semolina,Semolina,grain,,,true,1.673731
+tapioca-pearl,Tapioca Pearl,vegetable,Tuber,,true,0.477015
+tostada,Tostada,prepared,Dish,,true,0.477015
+quesadilla,Quesadilla,prepared,Dish,,true,0.826645
+baked-potato,Baked Potato,prepared,Dish,,true,0.477015
+hot-dog,Hot Dog,prepared,Dish,,true,0.477015
+spread,Spread,pantry,Additive,,true,0.795
+enchilada,Enchilada,prepared,Dish,,true,0.477015
+nutritional-drink,Nutritional Drink,beverage,,,true,0.826645
+other-sandwich,Other Sandwich,prepared,Dish,,true,1.042988
+ketchup,Ketchup,pantry,Additive,,true,1.555169
+breakfast-sandwich,Breakfast Sandwich,prepared,Dish,,true,1.042988
+adobo,Adobo,prepared,Dish,,true,0.477015
+macaroni-and-cheese,Macaroni And Cheese,prepared,Dish,,true,1.042988
+horned-melon,Horned Melon,fruit,,,true,8.264163
+hushpuppy,Hushpuppy,prepared,Dish,,true,0.826645
+fruit-juice,Fruit Juice,beverage,,,true,1.555169
+relish,Relish,prepared,Dish,,true,0.795
+fruit-salad,Fruit Salad,prepared,Dish,,true,0.477015
+soy-yogurt,Soy Yogurt,pantry,Plant Derivative,,false,4.21809
+vegetarian-food,Vegetarian Food,prepared,Dish,,true,1.042988
+cold-cut,Cold Cut,prepared,Dish,,true,1.042988
+mixed-nuts,Mixed Nuts,nut-seed,Nut,,true,8.291694
+babassu-palm,Babassu Palm,botanical,Plant,,true,8.264163
+cupuau,Cupuau,fruit,,,true,8.846753
+shea-tree,Shea Tree,botanical,Plant,,true,8.264163
+oil-seed-camellia,Oil-seed Camellia,botanical,Plant,,true,8.264163
+ucuhuba,Ucuhuba,botanical,Plant,,true,10.727976
+phyllo-dough,Phyllo Dough,prepared,Bakery & Snacks,,true,0.477015
+cooking-oil,Cooking Oil,pantry,Additive,,true,1.042988
+pie-crust,Pie Crust,prepared,Bakery & Snacks,,true,1.042988
+pie,Pie,prepared,Dish,,true,1.042988
+shortening,Shortening,pantry,Additive,,true,0.826645
+soy-cream,Soy Cream,prepared,Dish,,false,0.252997
+ice-cream-cone,Ice Cream Cone,prepared,Dish,,true,0.826645
+molasses,Molasses,pantry,Additive,,true,0.477015
+nance,Nance,fruit,,,true,8.264163
+natto,Natto,prepared,Dish,,true,0.477015
+ravioli,Ravioli,prepared,Dish,,true,0.826645
+scrapple,Scrapple,prepared,Dish,,true,0.795
+other-pasta-dish,Other Pasta Dish,prepared,Dish,,true,1.042988
+succotash,Succotash,prepared,Dish,,true,0.477015
+tamale,Tamale,prepared,Dish,,true,1.042988
+rice-cake,Rice Cake,prepared,Dish,,true,0.477015
+tree-fern,Tree Fern,botanical,Plant,,true,8.264163
+evaporated-milk,Evaporated Milk,dairy,,,true,0.477015
+flour,Flour,grain,,,true,0.826645
+akutaq,Akutaq,prepared,Dish,,true,0.477015
+pita-bread,Pita Bread,prepared,Bakery & Snacks,,true,0.477015
+focaccia,Focaccia,prepared,Bakery & Snacks,,true,1.042988
+bagel,Bagel,prepared,Bakery & Snacks,,true,1.042988
+other-bread-product,Other Bread Product,prepared,Bakery & Snacks,,true,1.419179
+piki-bread,Piki Bread,prepared,Bakery & Snacks,,true,0.786978
+french-toast,French Toast,prepared,Bakery & Snacks,,true,1.042988
+oat-bread,Oat Bread,prepared,Bakery & Snacks,,true,0.477015
+potato-bread,Potato Bread,prepared,Bakery & Snacks,,true,0.826645
+cornbread,Cornbread,grain,Maize,,true,0.477015
+corn-grits,Corn Grits,grain,Maize,,true,1.042988
+multigrain-bread,Multigrain Bread,prepared,Bakery & Snacks,,true,0.826645
+rice-bread,Rice Bread,prepared,Bakery & Snacks,,true,0.477015
+pan-dulce,Pan Dulce,prepared,Bakery & Snacks,,true,0.826645
+raisin-bread,Raisin Bread,prepared,Bakery & Snacks,,true,0.477015
+wonton-wrapper,Wonton Wrapper,prepared,Bakery & Snacks,,true,0.477015
+trail-mix,Trail Mix,prepared,Dish,,true,0.477015
+greenthread-tea,Greenthread Tea,beverage,,,true,8.254263
+vegetable-juice,Vegetable Juice,beverage,,,true,1.419179
+horchata,Horchata,beverage,,,true,0.826645
+soft-drink,Soft Drink,beverage,,,true,1.555169
+milkshake,Milkshake,beverage,,,true,1.042988
+chocolate-mousse,Chocolate Mousse,prepared,Bakery & Snacks,,true,0.826645
+pupusa,Pupusa,prepared,Dish,,false,1.011838
+empanada,Empanada,prepared,Dish,,true,0.786978
+arepa,Arepa,prepared,Dish,,false,1.011838
+ascidians,Ascidians,seafood,Shellfish & Other,,true,0.477015
+gefilte-fish,Gefilte Fish,prepared,Dish,,true,0.477015
+yellow-pond-lily,Yellow Pond Lily,botanical,Plant,,true,8.291694
+fish-burger,Fish Burger,prepared,Dish,,true,0.477015
+other-dish,Other Dish,prepared,Dish,,true,1.555169
+pot-pie,Pot Pie,prepared,Dish,,true,1.042988
+stuffing,Stuffing,pantry,Additive,,true,1.042988
+fudge,Fudge,prepared,Bakery & Snacks,,true,0.826645
+candy-bar,Candy Bar,prepared,Bakery & Snacks,,true,1.042988
+condensed-milk,Condensed Milk,dairy,,,true,0.477015
+margarine,Margarine,pantry,Additive,,true,1.419179
+margarine-like-spread,Margarine Like Spread,pantry,Additive,,true,1.555169
+hummus,Hummus,prepared,Dish,,true,0.826645
+potato-puffs,Potato Puffs,prepared,Dish,,true,1.042988
+potato-gratin,Potato Gratin,prepared,Dish,,true,0.477015
+chinese-bayberry,Chinese Bayberry,fruit,Berry,,true,8.254263
+green-zucchini,Green Zucchini,vegetable,,,true,13.322848
+yellow-zucchini,Yellow Zucchini,vegetable,,,true,11.192306
+saskatoon-berry,Saskatoon Berry,fruit,Berry,,true,9.42192
+nanking-cherry,Nanking Cherry,fruit,Berry,,true,9.42192
+japanese-pumpkin,Japanese Pumpkin,fruit,,,true,10.534422
+guinea-hen,Guinea Hen,meat,,,true,0.477015
+cucurbita,Cucurbita,vegetable,Gourd & Squash,,true,10.37182

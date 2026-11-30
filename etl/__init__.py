@@ -1,1 +1,1 @@
-# ETL Pipeline for Flavor Pairing Knowledge Graph
+# ETL Pipeline for Flavour Pairing Knowledge Graph

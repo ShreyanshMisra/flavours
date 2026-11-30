@@ -1,5 +1,3 @@
-version: '3.8'
-
 # Production-ready configuration
 # For development with Neo4j browser access, use:
 #   docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
@@ -11,28 +9,30 @@ version: '3.8'
 services:
   neo4j:
     image: neo4j:5
-    container_name: flavor-neo4j
+    container_name: flavour-neo4j
     # Ports NOT exposed by default (production-safe)
     # Use docker-compose.dev.yml for development with browser access
     environment:
       - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:?NEO4J_PASSWORD is required}
       - NEO4J_PLUGINS=["apoc"]
+      # Neo4j 5 setting name
       - NEO4J_dbms_security_procedures_unrestricted=apoc.*
+    # No /import mount: etl/load.py streams the CSVs over Bolt
     volumes:
       - neo4j_data:/data
       - neo4j_logs:/logs
-      - ./data/neo4j:/import
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:7474"]
+      # The neo4j image has no curl; cypher-shell is always present
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - flavor-network
+      - flavour-network
 
   api:
     build: ./api
-    container_name: flavor-api
+    container_name: flavour-api
     ports:
       - "8000:8000"
     depends_on:
@@ -42,14 +42,12 @@ services:
       - NEO4J_URI=bolt://neo4j:7687
       - NEO4J_USER=neo4j
       - NEO4J_PASSWORD=${NEO4J_PASSWORD:?NEO4J_PASSWORD is required}
-      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,https://flavours-neo4j.vercel.app,https://flavours-api-3cxe.onrender.com}
-      - API_KEY=${API_KEY:-}
-      - API_KEY_REQUIRED=${API_KEY_REQUIRED:-false}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
     networks:
-      - flavor-network
+      - flavour-network
 
 networks:
-  flavor-network:
+  flavour-network:
     driver: bridge
 
 volumes:

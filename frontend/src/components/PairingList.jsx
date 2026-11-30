@@ -5,7 +5,8 @@
  */
 
 import { Link } from 'react-router-dom';
-import { getCategoryColor } from './IngredientCard';
+import { getCategoryColor, getCategoryLabel } from '../utils/categories';
+import { scoreBand, scorePercent } from '../utils/score';
 import './PairingList.css';
 
 export function PairingList({ pairings, onSelect }) {
@@ -31,9 +32,7 @@ export function PairingList({ pairings, onSelect }) {
 }
 
 export function PairingCard({ pairing, onSelect }) {
-  const scorePercent = Math.round(pairing.score * 100);
-  const scoreClass = pairing.score > 0.7 ? 'excellent' :
-                     pairing.score > 0.5 ? 'good' : 'moderate';
+  const band = scoreBand(pairing.score);
 
   const content = (
     <div
@@ -44,10 +43,10 @@ export function PairingCard({ pairing, onSelect }) {
       <div className="pairing-header">
         <div className="pairing-info">
           <span className="pairing-name">{pairing.name}</span>
-          <span className="pairing-category">{pairing.category}</span>
+          <span className="pairing-category">{getCategoryLabel(pairing.category)}</span>
         </div>
-        <div className={`pairing-score ${scoreClass}`}>
-          {scorePercent}%
+        <div className={`pairing-score ${band.tier}`} title={`${band.label} pairing`}>
+          {scorePercent(pairing.score)}
         </div>
       </div>
 

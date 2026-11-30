@@ -162,11 +162,26 @@
 }
 
 @media (max-width: 480px) {
+  .navbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  /* Scrolls rather than widening the page on very narrow screens */
   .nav-center {
     gap: 2px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .nav-center a {
-    padding: 8px;
+    padding: 6px 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .github-link {
+    display: none;
   }
 }

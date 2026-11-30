@@ -1,0 +1,46 @@
+.not-found-page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.not-found-code {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.not-found-page h1 {
+  margin: 12px 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.not-found-path {
+  margin: 0 0 28px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.not-found-path code {
+  padding: 2px 6px;
+  background: var(--color-bg-subtle);
+  border-radius: 3px;
+}
+
+.not-found-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.not-found-links a {
+  color: var(--color-primary);
+}

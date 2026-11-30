@@ -8,12 +8,20 @@
 }
 
 .compound-badge-full.clickable {
+  display: block;
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color var(--transition-fast);
 }
 
 .compound-badge-full.clickable:hover {
   background: var(--color-border);
+  text-decoration: none;
+}
+
+.compound-badge-full.clickable:hover .compound-name {
+  color: var(--color-primary);
 }
 
 .compound-header {
@@ -29,13 +37,44 @@
   color: var(--color-text);
 }
 
-.compound-concentration {
-  font-size: 11px;
+.compound-header {
+  gap: 8px;
+}
+
+.compound-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Rarity: how few ingredients share this compound */
+.compound-rarity {
+  flex-shrink: 0;
+  font-size: 10px;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   padding: 2px 6px;
-  background: var(--color-primary);
-  color: white;
   border-radius: 3px;
+  border: 1px solid currentColor;
+}
+
+.compound-rarity.rare {
+  color: var(--color-success);
+}
+
+.compound-rarity.distinctive {
+  color: var(--color-primary);
+}
+
+.compound-rarity.common,
+.compound-rarity.ubiquitous {
+  color: var(--color-text-muted);
+}
+
+.compound-frequency {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--color-text-muted);
 }
 
 .compound-common-name {
@@ -53,23 +92,4 @@
   line-height: 1.4;
   overflow-wrap: break-word;
   word-break: break-word;
-}
-
-/* Tag variant */
-.compound-tag {
-  display: inline-block;
-  font-size: 11px;
-  padding: 3px 8px;
-  background: var(--color-bg-subtle);
-  color: var(--color-text-secondary);
-  border-radius: 3px;
-}
-
-.compound-tag.clickable {
-  cursor: pointer;
-  transition: background-color var(--transition-fast);
-}
-
-.compound-tag.clickable:hover {
-  background: var(--color-border);
 }

@@ -11,12 +11,11 @@ from fastapi.testclient import TestClient
 import main
 from main import app
 from services.neo4j_service import (
-    get_db,
-    IngredientQueries,
     CompoundQueries,
     ExploreQueries,
+    IngredientQueries,
+    get_db,
 )
-
 
 # --- Fixture data -----------------------------------------------------------
 
@@ -42,7 +41,7 @@ PAIRINGS = {
 
 COMPOUNDS = {
     "linalool": {"id": "linalool", "name": "Linalool", "common_name": "linalool",
-                 "formula": "C10H18O", "odor_description": "floral",
+                 "odor_description": "floral", "odor_notes": ["floral"],
                  "taste_profiles": ["sweet"]},
 }
 
@@ -61,7 +60,11 @@ STATS = {"ingredients": 3, "compounds": 1, "contains": 10, "pairings": 2}
 # --- Fake Neo4j service -----------------------------------------------------
 
 class FakeNeo4jService:
-    """In-memory stand-in for Neo4jService, dispatching on query constants."""
+    """In-memory stand-in for the datastore, dispatching on query constants.
+
+    Mirrors the Cypher result shapes: one row per endpoint, None when the
+    anchoring ingredient/compound doesn't exist.
+    """
 
     def __init__(self):
         self.calls = []
@@ -83,40 +86,27 @@ class FakeNeo4jService:
             return [dict(i, score=1.0) for i in INGREDIENTS.values()
                     if term in i["name"].lower()]
 
-        if query is IngredientQueries.GET_PAIRINGS:
-            return [pr for pr in PAIRINGS.get(p["id"], [])
-                    if pr["score"] >= p["min_score"]][:p["limit"]]
-
-        if query is IngredientQueries.COMPARE_INGREDIENTS:
-            return [{"id": "linalool", "name": "Linalool", "common_name": "",
-                     "odor_description": "floral",
-                     "concentration_1": 0.8, "concentration_2": 0.4}]
-
-        if query is CompoundQueries.LIST_COMPOUNDS:
-            return list(COMPOUNDS.values())[p["skip"]:p["skip"] + p["limit"]]
-
-        if query is CompoundQueries.GET_COMPOUND_INGREDIENTS:
-            return [dict(INGREDIENTS["basil"], concentration=0.8)]
-
         if query is ExploreQueries.GET_CATEGORIES:
             return [{"id": "herb", "name": "herb", "count": 2},
                     {"id": "fruit", "name": "fruit", "count": 1}]
 
-        if query is ExploreQueries.GET_TASTE_PROFILES:
-            return [{"id": "sweet", "name": "sweet", "description": "",
-                     "compound_count": 1}]
+        if query is ExploreQueries.SURPRISE_POOL:
+            def row(a, b, score):
+                return {"id1": a["id"], "name1": a["name"], "category1": a["category"],
+                        "id2": b["id"], "name2": b["name"], "category2": b["category"],
+                        "score": score, "key_compounds": ["Linalool"],
+                        "explanation": "Excellent pairing"}
+            return [row(INGREDIENTS["basil"], INGREDIENTS["tomato"], 0.9),
+                    row(INGREDIENTS["tomato"], INGREDIENTS["garlic"], 0.8),
+                    row(INGREDIENTS["basil"], INGREDIENTS["garlic"], 0.7)]
 
-        if query is ExploreQueries.SURPRISE_PAIRINGS:
-            return [{"id1": "basil", "name1": "Basil", "category1": "herb",
-                     "id2": "tomato", "name2": "Tomato", "category2": "fruit",
-                     "score": 0.9, "key_compounds": ["Linalool"],
-                     "explanation": "Excellent pairing"}]
-
-        if query is ExploreQueries.EXPLORE_GRAPH:
-            return GRAPH_NEIGHBORS if p["center"] == "basil" else []
-
-        if query is ExploreQueries.EXPLORE_NEIGHBOR_LINKS:
-            return GRAPH_NEIGHBOR_LINKS if p["center"] == "basil" else []
+        if query is ExploreQueries.FLAVOUR_BRIDGE:
+            if any(i not in INGREDIENTS for i in p["ids"]):
+                return []
+            return [{"ingredient": INGREDIENTS["garlic"], "bridge_score": 0.21234,
+                     "links": [{"id": i, "name": INGREDIENTS[i]["name"], "score": 0.2, "shared": 9}
+                               for i in p["ids"]],
+                     "common_compounds": ["Linalool"]}]
 
         raise AssertionError(f"Unexpected query: {query}")
 
@@ -127,18 +117,63 @@ class FakeNeo4jService:
         if query is IngredientQueries.GET_INGREDIENT:
             return INGREDIENTS.get(p["id"])
 
-        if query is IngredientQueries.GET_PAIRING_SCORE:
-            return {"score": 0.9, "shared_compounds": 5,
-                    "key_compounds": ["Linalool"],
-                    "explanation": "Excellent pairing"}
+        if query is IngredientQueries.GET_PAIRINGS:
+            if p["id"] not in INGREDIENTS:
+                return None
+            rows = [pr for pr in PAIRINGS.get(p["id"], []) if pr["score"] >= p["min_score"]]
+            return {"ingredient_id": p["id"], "pairings": rows[:p["limit"]]}
+
+        if query is IngredientQueries.GET_INGREDIENT_COMPOUNDS:
+            if p["id"] not in INGREDIENTS:
+                return None
+            return {"ingredient_id": p["id"], "compounds": [
+                {"id": "linalool", "name": "Linalool", "common_name": "",
+                 "odor_description": "floral", "odor_notes": ["floral"],
+                 "ingredient_count": 12}]}
+
+        if query is IngredientQueries.COMPARE_INGREDIENTS:
+            a, b = INGREDIENTS.get(p["id1"]), INGREDIENTS.get(p["id2"])
+            if not a or not b:
+                return None
+            return {
+                "ingredient_1": a, "ingredient_2": b,
+                "pairing_score": 0.9, "explanation": "Excellent pairing",
+                "shared_compounds": [{"id": "linalool", "name": "Linalool",
+                                      "common_name": "", "odor_description": "floral",
+                                      "odor_notes": ["floral"], "ingredient_count": 12}],
+            }
 
         if query is CompoundQueries.GET_COMPOUND:
             return COMPOUNDS.get(p["id"])
 
+        if query is CompoundQueries.GET_COMPOUND_INGREDIENTS:
+            if p["id"] not in COMPOUNDS:
+                return None
+            return {"compound_id": p["id"], "ingredients": [INGREDIENTS["basil"]]}
+
+        if query is ExploreQueries.EXPLORE_GRAPH:
+            if p["center"] not in INGREDIENTS:
+                return None
+            c = INGREDIENTS[p["center"]]
+            basil = p["center"] == "basil"
+            return {
+                "center": {"id": c["id"], "name": c["name"], "category": c["category"]},
+                "neighbors": GRAPH_NEIGHBORS if basil else [],
+                "links": GRAPH_NEIGHBOR_LINKS if basil else [],
+            }
+
+        if query is ExploreQueries.CHEMICAL_PATH:
+            if p["source"] not in INGREDIENTS or p["target"] not in INGREDIENTS:
+                return None
+            nodes = [INGREDIENTS[p["source"]], INGREDIENTS["garlic"], INGREDIENTS[p["target"]]]
+            return {"nodes": [{k: n[k] for k in ("id", "name", "category")} for n in nodes],
+                    "links": [{"score": 0.3, "key_compounds": ["Eugenol"]},
+                              {"score": 0.25, "key_compounds": []}]}
+
         if query is ExploreQueries.GET_STATS:
             return STATS
 
-        if "rand()" in query:  # /explore/random uses an inline query
+        if query is ExploreQueries.RANDOM_INGREDIENT:
             return INGREDIENTS["basil"]
 
         raise AssertionError(f"Unexpected query: {query}")
@@ -166,23 +201,43 @@ class TestRootEndpoints:
         assert response.status_code == 200
 
         data = response.json()
-        assert data["name"] == "Flavor Pairing API"
+        assert data["name"] == "Flavour Pairing API"
         assert "endpoints" in data
 
-    def test_health_healthy(self, client, fake_db, monkeypatch):
-        monkeypatch.setattr(main, "get_neo4j_service", lambda: fake_db)
+    def test_health_reports_neo4j(self, client, monkeypatch):
+        class Store:
+            def probe(self):
+                return "connected"
+
+            def status(self):
+                return {"backend": "neo4j", "neo4j": "connected"}
+
+        monkeypatch.setattr(main, "get_datastore", lambda: Store())
 
         response = client.get("/health")
         assert response.status_code == 200
-        assert response.json() == {
-            "status": "healthy",
-            "database": "connected",
-            "message": "All systems operational",
-        }
+        assert response.json()["database"] == "neo4j"
 
-    def test_health_unhealthy(self, client, fake_db, monkeypatch):
-        fake_db.verify_connectivity = lambda: False
-        monkeypatch.setattr(main, "get_neo4j_service", lambda: fake_db)
+    def test_health_reports_snapshot_fallback(self, client, monkeypatch):
+        class Store:
+            def status(self):
+                return {"backend": "snapshot", "neo4j": "unreachable"}
+
+        monkeypatch.setattr(main, "get_datastore", lambda: Store())
+
+        response = client.get("/health")
+        assert response.status_code == 200
+        data = response.json()
+        assert data["status"] == "healthy"
+        assert data["database"] == "snapshot"
+        assert data["neo4j"] == "unreachable"
+
+    def test_health_unhealthy_without_any_backend(self, client, monkeypatch):
+        class Store:
+            def status(self):
+                return {"backend": None, "neo4j": "unreachable"}
+
+        monkeypatch.setattr(main, "get_datastore", lambda: Store())
 
         response = client.get("/health")
         assert response.status_code == 503
@@ -259,6 +314,8 @@ class TestIngredientEndpoints:
         assert data["ingredient_1"]["id"] == "basil"
         assert data["ingredient_2"]["id"] == "tomato"
         assert data["shared_count"] == 1
+        assert data["shared_compounds"][0]["ingredient_count"] == 12
+        assert "concentration_1" not in data["shared_compounds"][0]
         assert data["pairing_score"] == 0.9
 
     def test_compare_unknown_ingredient_returns_404(self, client):
@@ -270,15 +327,22 @@ class TestIngredientEndpoints:
 
 class TestCompoundEndpoints:
 
-    def test_list_compounds(self, client):
-        response = client.get("/compounds")
+    def test_compound_ingredients(self, client):
+        response = client.get("/compounds/linalool/ingredients")
         assert response.status_code == 200
-        assert [c["id"] for c in response.json()] == ["linalool"]
+        assert [i["id"] for i in response.json()] == ["basil"]
+
+    def test_compound_ingredients_unknown_compound_404(self, client):
+        assert client.get("/compounds/nope/ingredients").status_code == 404
+
+    def test_removed_endpoints_are_gone(self, client):
+        assert client.get("/compounds").status_code in (404, 405)
+        assert client.get("/explore/taste-profiles").status_code == 404
 
     def test_get_compound(self, client):
         response = client.get("/compounds/linalool")
         assert response.status_code == 200
-        assert response.json()["formula"] == "C10H18O"
+        assert response.json()["odor_notes"] == ["floral"]
 
     def test_get_compound_not_found(self, client):
         response = client.get("/compounds/does-not-exist")
@@ -295,14 +359,36 @@ class TestExploreEndpoints:
         assert {c["id"]: c["count"] for c in response.json()} == \
             {"herb": 2, "fruit": 1}
 
-    def test_surprise_pairings(self, client):
-        response = client.get("/explore/surprise")
-        assert response.status_code == 200
+    def test_surprise_pairings_use_each_ingredient_once(self, client):
+        data = client.get("/explore/surprise").json()
+        # basil+tomato is taken; tomato+garlic would reuse tomato; basil+garlic
+        # is herb+herb (same category in the fixture is fine, but basil is used)
+        assert [(p["ingredient_1"]["id"], p["ingredient_2"]["id"]) for p in data] == [("basil", "tomato")]
 
-        data = response.json()
-        assert len(data) == 1
-        assert data[0]["ingredient_1"]["id"] == "basil"
-        assert data[0]["ingredient_2"]["id"] == "tomato"
+    def test_surprise_shuffle_is_deterministic_per_seed(self, client):
+        first = client.get("/explore/surprise?seed=3").json()
+        assert first == client.get("/explore/surprise?seed=3").json()
+
+    def test_bridge(self, client):
+        data = client.get("/explore/bridge?ids=basil,tomato").json()
+        assert data[0]["ingredient"]["id"] == "garlic"
+        assert data[0]["bridge_score"] == 0.2123  # rounded
+        assert [link["id"] for link in data[0]["links"]] == ["basil", "tomato"]
+
+    def test_bridge_validates_inputs(self, client):
+        assert client.get("/explore/bridge?ids=basil").status_code == 400
+        assert client.get("/explore/bridge?ids=basil,basil").status_code == 400
+        assert client.get("/explore/bridge?ids=a,b,c,d").status_code == 400
+        assert client.get("/explore/bridge?ids=basil,nope").status_code == 404
+
+    def test_path(self, client):
+        data = client.get("/explore/path?source=basil&target=tomato").json()
+        assert [n["id"] for n in data["nodes"]] == ["basil", "garlic", "tomato"]
+        assert [step["score"] for step in data["links"]] == [0.3, 0.25]
+
+    def test_path_validates_inputs(self, client):
+        assert client.get("/explore/path?source=basil&target=basil").status_code == 400
+        assert client.get("/explore/path?source=basil&target=nope").status_code == 404
 
     def test_graph_includes_center_neighbors_and_cross_links(self, client):
         response = client.get("/explore/graph?center=basil")
@@ -311,24 +397,24 @@ class TestExploreEndpoints:
         data = response.json()
         assert [n["id"] for n in data["nodes"]] == ["basil", "tomato", "garlic"]
 
-        center_links = [(l["target"], l["score"]) for l in data["links"]
-                        if l["source"] == "basil"]
+        center_links = [(link["target"], link["score"]) for link in data["links"]
+                        if link["source"] == "basil"]
         assert center_links == [("tomato", 0.9), ("garlic", 0.7)]
 
-        cross_links = [l for l in data["links"] if l["source"] != "basil"]
+        cross_links = [link for link in data["links"] if link["source"] != "basil"]
         assert cross_links == [{"source": "garlic", "target": "tomato",
                                 "score": 0.6, "type": "pairs_with"}]
 
     def test_graph_cross_links_use_stricter_threshold(self, client, fake_db):
         # Cross-links between neighbors should never use a looser threshold
         # than the center spokes.
-        client.get("/explore/graph?center=basil&min_score=0.3")
+        client.get("/explore/graph?center=basil&min_score=0.2")
 
         cross_calls = [p for q, p in fake_db.calls
-                       if q is ExploreQueries.EXPLORE_NEIGHBOR_LINKS]
-        assert cross_calls, "neighbor-links query was never executed"
+                       if q is ExploreQueries.EXPLORE_GRAPH]
+        assert cross_calls, "graph query was never executed"
         assert cross_calls[0]["cross_min_score"] >= cross_calls[0]["min_score"]
-        assert cross_calls[0]["cross_min_score"] == 0.6
+        assert cross_calls[0]["cross_min_score"] == 0.3
 
     def test_graph_unknown_center_returns_404(self, client):
         response = client.get("/explore/graph?center=does-not-exist")
@@ -348,3 +434,50 @@ class TestExploreEndpoints:
         response = client.get("/explore/random")
         assert response.status_code == 200
         assert response.json()["id"] == "basil"
+
+
+# --- Security / config --------------------------------------------------------
+
+class TestSecurityConfig:
+
+    def test_json_responses_get_strict_csp(self, client):
+        csp = client.get("/").headers["content-security-policy"]
+        assert csp == "default-src 'none'; frame-ancestors 'none'"
+
+    def test_docs_csp_allows_swagger_assets(self, client):
+        response = client.get("/docs")
+        assert response.status_code == 200
+        csp = response.headers["content-security-policy"]
+        assert "https://cdn.jsdelivr.net" in csp
+        assert "frame-ancestors 'none'" in csp
+
+    def test_cors_is_read_only(self, client):
+        def preflight(method):
+            return client.options("/explore/stats", headers={
+                "Origin": "http://localhost:3000",
+                "Access-Control-Request-Method": method,
+            })
+
+        assert preflight("GET").status_code == 200
+        assert preflight("POST").status_code == 400
+
+    def test_cors_origins_are_trimmed(self):
+        assert all(o == o.strip() and o for o in main.CORS_ORIGINS)
+
+    def test_one_shared_limiter(self):
+        from rate_limit import limiter
+        from routes import compounds, explore, ingredients
+
+        assert main.app.state.limiter is limiter
+        for module in (compounds, explore, ingredients):
+            assert module.limiter is limiter
+
+    def test_successful_reads_are_cacheable(self, client):
+        assert client.get("/explore/stats").headers["cache-control"] == "public, max-age=3600"
+
+    def test_random_and_errors_are_not_cached(self, client):
+        assert client.get("/explore/random").headers["cache-control"] == "no-store"
+        assert client.get("/ingredients/nope").headers["cache-control"] == "no-store"
+
+    def test_no_api_key_scaffolding(self):
+        assert not hasattr(main, "verify_api_key")

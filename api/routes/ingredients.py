@@ -1,32 +1,29 @@
 """
 Ingredient API Routes
+
+Each endpoint is one datastore query (see the query notes in
+services/neo4j_service.py).
 """
 
 import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from typing import Optional
-from slowapi import Limiter
-from slowapi.util import get_remote_address
 
-from services.neo4j_service import (
-    Neo4jService,
-    get_db,
-    IngredientQueries as Q
-)
 from models.schemas import (
+    ComparisonResult,
+    CompoundInIngredient,
     IngredientBase,
     IngredientDetail,
-    CompoundInIngredient,
     Pairing,
-    SharedCompound,
-    ComparisonResult,
 )
+from rate_limit import DEFAULT_LIMIT, limiter
+from services.datastore import Datastore
+from services.neo4j_service import IngredientQueries as Q
+from services.neo4j_service import get_db
 
 router = APIRouter(prefix="/ingredients", tags=["ingredients"])
 
-# Rate limiter (shared with main app)
-limiter = Limiter(key_func=get_remote_address)
+NOT_FOUND = HTTPException(status_code=404, detail="Ingredient not found")
 
 # Lucene fulltext query special characters that must be escaped so user
 # input like "rosemary (fresh)" doesn't crash the fulltext index parser
@@ -39,14 +36,14 @@ def escape_lucene(text: str) -> str:
 
 
 @router.get("", response_model=list[IngredientBase])
-@limiter.limit("120/minute")
+@limiter.limit(DEFAULT_LIMIT)
 def list_ingredients(
     request: Request,
-    search: Optional[str] = Query(None, description="Search term for ingredient name"),
-    category: Optional[str] = Query(None, description="Filter by category"),
+    search: str | None = Query(None, description="Search term for ingredient name"),
+    category: str | None = Query(None, description="Filter by category"),
     skip: int = Query(0, ge=0, description="Number of items to skip"),
     limit: int = Query(50, ge=1, le=200, description="Maximum items to return"),
-    db: Neo4jService = Depends(get_db)
+    db: Datastore = Depends(get_db),
 ):
     """
     List or search ingredients.
@@ -58,137 +55,97 @@ def list_ingredients(
     """
     search = search.strip() if search else None
     if search:
-        # Use fulltext search
         results = db.execute_query(
             Q.SEARCH_INGREDIENTS,
-            {"search": escape_lucene(search), "limit": limit}
+            {"search": escape_lucene(search), "limit": limit},
         )
     else:
-        # Regular list with optional category filter
         results = db.execute_query(
             Q.LIST_INGREDIENTS,
-            {"category": category, "skip": skip, "limit": limit}
+            {"category": category, "skip": skip, "limit": limit},
         )
 
     return [IngredientBase(**r) for r in results]
 
 
 @router.get("/{ingredient_id}", response_model=IngredientDetail)
-@limiter.limit("120/minute")
+@limiter.limit(DEFAULT_LIMIT)
 def get_ingredient(
     request: Request,
     ingredient_id: str,
-    db: Neo4jService = Depends(get_db)
+    db: Datastore = Depends(get_db),
 ):
-    """
-    Get detailed information about a specific ingredient.
-    """
+    """Get detailed information about a specific ingredient."""
     result = db.execute_single(Q.GET_INGREDIENT, {"id": ingredient_id})
-
     if not result:
-        raise HTTPException(status_code=404, detail="Ingredient not found")
-
+        raise NOT_FOUND
     return IngredientDetail(**result)
 
 
 @router.get("/{ingredient_id}/compounds", response_model=list[CompoundInIngredient])
-@limiter.limit("120/minute")
+@limiter.limit(DEFAULT_LIMIT)
 def get_ingredient_compounds(
     request: Request,
     ingredient_id: str,
-    db: Neo4jService = Depends(get_db)
+    db: Datastore = Depends(get_db),
 ):
     """
-    Get all flavor compounds contained in an ingredient.
+    Get all flavour compounds contained in an ingredient.
 
-    Returns compounds sorted by concentration (highest first).
+    Returns compounds sorted by distinctiveness: compounds found in the fewest
+    ingredients first. Each carries `ingredient_count`.
     """
-    # First verify ingredient exists
-    ingredient = db.execute_single(Q.GET_INGREDIENT, {"id": ingredient_id})
-    if not ingredient:
-        raise HTTPException(status_code=404, detail="Ingredient not found")
-
-    results = db.execute_query(
-        Q.GET_INGREDIENT_COMPOUNDS,
-        {"id": ingredient_id}
-    )
-
-    return [CompoundInIngredient(**r) for r in results]
+    result = db.execute_single(Q.GET_INGREDIENT_COMPOUNDS, {"id": ingredient_id})
+    if not result:
+        raise NOT_FOUND
+    return [CompoundInIngredient(**c) for c in result["compounds"]]
 
 
 @router.get("/{ingredient_id}/pairings", response_model=list[Pairing])
-@limiter.limit("120/minute")
+@limiter.limit(DEFAULT_LIMIT)
 def get_ingredient_pairings(
     request: Request,
     ingredient_id: str,
-    min_score: float = Query(0.3, ge=0, le=1, description="Minimum pairing score"),
+    min_score: float = Query(0.1, ge=0, le=1, description="Minimum pairing score"),
     limit: int = Query(20, ge=1, le=100, description="Maximum pairings to return"),
-    db: Neo4jService = Depends(get_db)
+    db: Datastore = Depends(get_db),
 ):
     """
-    Get pairing recommendations for an ingredient.
+    Get pairing recommendations for an ingredient, best first.
 
     - **min_score**: Minimum pairing score (0-1)
     - **limit**: Maximum results
-
-    Returns pairings sorted by score (best first).
     """
-    # First verify ingredient exists
-    ingredient = db.execute_single(Q.GET_INGREDIENT, {"id": ingredient_id})
-    if not ingredient:
-        raise HTTPException(status_code=404, detail="Ingredient not found")
-
-    results = db.execute_query(
+    result = db.execute_single(
         Q.GET_PAIRINGS,
-        {"id": ingredient_id, "min_score": min_score, "limit": limit}
+        {"id": ingredient_id, "min_score": min_score, "limit": limit},
     )
-
-    return [Pairing(**r) for r in results]
+    if not result:
+        raise NOT_FOUND
+    return [Pairing(**p) for p in result["pairings"]]
 
 
 @router.get("/{id1}/compare/{id2}", response_model=ComparisonResult)
-@limiter.limit("120/minute")
+@limiter.limit(DEFAULT_LIMIT)
 def compare_ingredients(
     request: Request,
     id1: str,
     id2: str,
-    db: Neo4jService = Depends(get_db)
+    db: Datastore = Depends(get_db),
 ):
     """
-    Compare two ingredients and show their shared flavor compounds.
-
-    Returns:
-    - Shared compounds with concentrations in each ingredient
-    - Overall pairing score if available
+    Compare two ingredients: their shared flavour compounds (most distinctive
+    first) and their pairing score, if they have one.
     """
-    # Verify both ingredients exist
-    ing1 = db.execute_single(Q.GET_INGREDIENT, {"id": id1})
-    if not ing1:
-        raise HTTPException(status_code=404, detail="Ingredient not found")
-
-    ing2 = db.execute_single(Q.GET_INGREDIENT, {"id": id2})
-    if not ing2:
-        raise HTTPException(status_code=404, detail="Ingredient not found")
-
-    # Get shared compounds
-    shared_results = db.execute_query(
-        Q.COMPARE_INGREDIENTS,
-        {"id1": id1, "id2": id2}
-    )
-
-    shared_compounds = [SharedCompound(**r) for r in shared_results]
-
-    # Get pairing score if it exists
-    pairing = db.execute_single(
-        Q.GET_PAIRING_SCORE,
-        {"id1": id1, "id2": id2}
-    )
+    result = db.execute_single(Q.COMPARE_INGREDIENTS, {"id1": id1, "id2": id2})
+    if not result:
+        raise NOT_FOUND
 
     return ComparisonResult(
-        ingredient_1=IngredientBase(**ing1),
-        ingredient_2=IngredientBase(**ing2),
-        shared_compounds=shared_compounds,
-        shared_count=len(shared_compounds),
-        pairing_score=pairing["score"] if pairing else None,
-        explanation=pairing["explanation"] if pairing else None,
+        ingredient_1=IngredientBase(**result["ingredient_1"]),
+        ingredient_2=IngredientBase(**result["ingredient_2"]),
+        shared_compounds=result["shared_compounds"],
+        shared_count=len(result["shared_compounds"]),
+        pairing_score=result["pairing_score"],
+        explanation=result["explanation"],
     )

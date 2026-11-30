@@ -4,55 +4,83 @@
  * Full-screen graph exploration view.
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { SearchBar } from '../components/SearchBar';
 import { GraphExplorer } from '../components/GraphExplorer';
 import { IngredientCard } from '../components/IngredientCard';
-import { useGraphData } from '../hooks/useApi';
+import { useComparison, useGraphData } from '../hooks/useApi';
+import { addCompoundBridges, compoundIdOf, isCompoundNode } from '../utils/bridgeGraph';
 import api from '../api/client';
+import { getCategoryLabel } from '../utils/categories';
 import './Explore.css';
 
 export function Explore() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
+  // The URL (?center=) is the single source of truth for the centre, so
+  // deep links, back/forward and "Change" all stay in sync.
+  const centerParam = searchParams.get('center');
   const [centerIngredient, setCenterIngredient] = useState(null);
+  const [centerError, setCenterError] = useState(null);
   const [selectedNode, setSelectedNode] = useState(null);
-  const [minScore, setMinScore] = useState(0.4);
+  const [minScore, setMinScore] = useState(0.15);
   const [nodeLimit, setNodeLimit] = useState(20);
   const [showCrossLinks, setShowCrossLinks] = useState(true);
 
   const centerId = centerIngredient?.id;
-  const { graphData, loading, error, refetch } = useGraphData(centerId, {
+  const { graphData, loading, error } = useGraphData(centerId, {
     minScore,
     limit: nodeLimit,
   });
 
-  // Load center ingredient from URL
-  useEffect(() => {
-    const center = searchParams.get('center');
-    if (center && !centerIngredient) {
-      api.getIngredient(center)
-        .then(setCenterIngredient)
-        .catch(console.error);
-    }
-  }, [searchParams]);
+  // "Show shared compounds": overlay the molecules linking the centre to the
+  // selected neighbour, i.e. why the edge exists (A -> compound <- B)
+  const [showBridges, setShowBridges] = useState(false);
+  const bridgeTarget = showBridges && selectedNode && !isCompoundNode(selectedNode)
+    ? selectedNode.id : null;
+  const { comparison } = useComparison(bridgeTarget && centerId, bridgeTarget);
+  const displayedGraph = useMemo(() => (
+    bridgeTarget && comparison && comparison.ingredient_2.id === bridgeTarget
+      ? addCompoundBridges(graphData, centerId, bridgeTarget, comparison.shared_compounds)
+      : graphData
+  ), [graphData, centerId, bridgeTarget, comparison]);
 
-  // Update URL when center changes
+  // Resolve the centre ingredient whenever the URL changes
   useEffect(() => {
-    if (centerIngredient) {
-      setSearchParams({ center: centerIngredient.id }, { replace: true });
-    }
-  }, [centerIngredient, setSearchParams]);
-
-  const handleSelectCenter = (ingredient) => {
-    setCenterIngredient(ingredient);
     setSelectedNode(null);
+    setCenterError(null);
+    if (!centerParam) {
+      setCenterIngredient(null);
+      return undefined;
+    }
+    if (centerIngredient?.id === centerParam) return undefined;
+
+    let cancelled = false;
+    api.getIngredient(centerParam)
+      .then((ing) => { if (!cancelled) setCenterIngredient(ing); })
+      .catch(() => {
+        if (!cancelled) {
+          setCenterIngredient(null);
+          setCenterError(`No ingredient called "${centerParam}"`);
+        }
+      });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [centerParam]);
+
+  const setCenter = (ingredient) => {
+    if (ingredient) setCenterIngredient(ingredient);
+    setSearchParams(ingredient ? { center: ingredient.id } : {});
   };
 
+  const handleSelectCenter = (ingredient) => setCenter(ingredient);
+
   const handleNodeClick = (node) => {
-    if (node.id === centerId) {
+    if (isCompoundNode(node)) {
+      navigate(`/compound/${compoundIdOf(node)}`);
+    } else if (node.id === centerId) {
       setSelectedNode(null);
     } else {
       setSelectedNode(node);
@@ -60,14 +88,7 @@ export function Explore() {
   };
 
   const handleRecenter = () => {
-    if (selectedNode) {
-      api.getIngredient(selectedNode.id)
-        .then((ing) => {
-          setCenterIngredient(ing);
-          setSelectedNode(null);
-        })
-        .catch(console.error);
-    }
+    if (selectedNode) setSearchParams({ center: selectedNode.id });
   };
 
   const handleViewDetails = () => {
@@ -90,7 +111,7 @@ export function Explore() {
               />
               <button
                 className="change-center"
-                onClick={() => setCenterIngredient(null)}
+                onClick={() => setCenter(null)}
               >
                 Change
               </button>
@@ -110,9 +131,9 @@ export function Explore() {
             Min Pairing Score: {Math.round(minScore * 100)}%
             <input
               type="range"
-              min="0"
-              max="0.9"
-              step="0.1"
+              min="0.1"
+              max="0.6"
+              step="0.05"
               value={minScore}
               onChange={(e) => setMinScore(parseFloat(e.target.value))}
             />
@@ -145,7 +166,7 @@ export function Explore() {
             <h3>Selected</h3>
             <div className="selected-info">
               <strong>{selectedNode.name}</strong>
-              <span className="selected-category">{selectedNode.category}</span>
+              <span className="selected-category">{getCategoryLabel(selectedNode.category)}</span>
             </div>
             <div className="selected-actions">
               <button onClick={handleRecenter}>
@@ -155,6 +176,20 @@ export function Explore() {
                 View Details
               </button>
             </div>
+            <label className="filter-toggle bridge-toggle">
+              <input
+                type="checkbox"
+                checked={showBridges}
+                onChange={(e) => setShowBridges(e.target.checked)}
+              />
+              Show shared compounds
+            </label>
+            {bridgeTarget && comparison && (
+              <p className="bridge-note">
+                {Math.min(8, comparison.shared_count)} of {comparison.shared_count} shared
+                compounds, most distinctive first. Click one to open it.
+              </p>
+            )}
           </div>
         )}
 
@@ -167,7 +202,7 @@ export function Explore() {
             </div>
             <div className="legend-item">
               <span className="legend-node" />
-              <span>Connected ingredient</span>
+              <span>Connected ingredient (colour = category)</span>
             </div>
             <div className="legend-item">
               <span className="legend-line thick" />
@@ -176,6 +211,10 @@ export function Explore() {
             <div className="legend-item">
               <span className="legend-line thin" />
               <span>Weaker pairing</span>
+            </div>
+            <div className="legend-item">
+              <span className="legend-node compound" />
+              <span>Shared compound</span>
             </div>
           </div>
         </div>
@@ -193,7 +232,11 @@ export function Explore() {
 
       {/* Main Graph Area */}
       <main className="explore-main">
-        {!centerIngredient && (
+        {centerError && (
+          <div className="explore-error">{centerError}</div>
+        )}
+
+        {!centerIngredient && !centerError && (
           <div className="explore-empty">
             <h2>Select an ingredient to explore</h2>
             <p>Use the search in the sidebar to choose a starting point</p>
@@ -214,9 +257,7 @@ export function Explore() {
 
         {centerIngredient && !loading && graphData.nodes.length > 0 && (
           <GraphExplorer
-            data={graphData}
-            width={window.innerWidth - 320}
-            height={window.innerHeight - 40}
+            data={displayedGraph}
             onNodeClick={handleNodeClick}
             showCrossLinks={showCrossLinks}
           />

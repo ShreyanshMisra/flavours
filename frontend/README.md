@@ -1,6 +1,6 @@
-# Flavor Pairing Frontend
+# Flavour Pairing Frontend
 
-React + Vite + D3.js frontend for the Flavor Pairing Knowledge Graph.
+React + Vite + D3.js frontend for the Flavour Pairing Knowledge Graph.
 
 ## Setup
 

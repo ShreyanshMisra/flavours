@@ -1,0 +1,34 @@
+name: Keep demo warm
+
+# Render's free tier sleeps after 15 idle minutes, and Neo4j Aura Free pauses
+# after 3 idle days. Pinging /health?probe=true every 10 minutes keeps the API
+# awake and runs a cheap read query against Aura so it never goes idle.
+#
+# If Aura does pause anyway, the API keeps serving from its bundled snapshot;
+# this job then fails, as a signal to resume the instance in the Aura console.
+#
+# Note: GitHub disables scheduled workflows after 60 days without repository
+# activity. Re-enable from the Actions tab if that happens.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping API and Neo4j
+        env:
+          API_URL: https://flavours-api-3cxe.onrender.com
+        run: |
+          # A cold Render instance can take ~60s to boot, so allow retries
+          body=$(curl -sS --fail --retry 4 --retry-delay 15 --retry-all-errors \
+                      --max-time 90 "$API_URL/health?probe=true")
+          echo "$body"
+          echo "$body" | grep -q '"neo4j":"connected"' || {
+            echo "::warning::API is up but Neo4j is not connected (serving snapshot)"
+            exit 1
+          }

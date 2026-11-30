@@ -15,6 +15,7 @@ slowapi>=0.1.9
 # Environment
 python-dotenv>=1.0.0
 
-# Testing
+# Testing and linting
 pytest>=7.0.0
 httpx>=0.24.0
+ruff>=0.6.0

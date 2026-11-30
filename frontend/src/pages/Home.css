@@ -24,6 +24,51 @@
   color: var(--color-text-muted);
 }
 
+/* Search + quick picks */
+.home-search {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 5; /* dropdown above the graph */
+}
+
+.quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.quick-picks-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-right: 2px;
+}
+
+.quick-pick {
+  padding: 4px 12px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.quick-pick:hover {
+  background: var(--color-bg-subtle);
+}
+
+.quick-pick.active {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
 /* Stats Row */
 .stats-row {
   display: flex;
@@ -129,6 +174,12 @@
   position: absolute;
   top: 12px;
   right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+a.refresh-btn {
+  text-decoration: none;
 }
 
 .refresh-btn {
@@ -175,6 +226,12 @@
     padding: 16px;
     height: auto;
     min-height: calc(100vh - 56px - 53px);
+  }
+
+  .graph-container {
+    flex: none;
+    height: 60vh;
+    min-height: 360px;
   }
 
   .home-header h1 {
