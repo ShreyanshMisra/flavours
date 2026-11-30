@@ -175,3 +175,16 @@ def test_prune_to_top_k_keeps_either_sides_best():
     assert {(p["ingredient_a"], p["ingredient_b"]) for p in kept} == {
         ("hub", f"leaf{i}") for i in range(5)
     }
+
+
+def test_duplicate_molecules_keep_the_copy_with_odor_data(tmp_path, monkeypatch):
+    # The richer copy is in the file read last, whatever the OS lists first
+    compounds_dir = tmp_path / "compounds"
+    compounds_dir.mkdir()
+    (compounds_dir / "1.json").write_text(json.dumps({"molecules": [molecule(6549, "Linalool")]}))
+    (compounds_dir / "9.json").write_text(json.dumps({"molecules": [molecule(6549, "Linalool", "floral@citrus")]}))
+    monkeypatch.setattr(clean, "RAW_DATA_DIR", tmp_path)
+    monkeypatch.setattr(clean, "COMPOUNDS_DIR", compounds_dir)
+
+    (linalool,) = clean.process_molecules()
+    assert linalool["odor_notes"] == ["floral", "citrus"]

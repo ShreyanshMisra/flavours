@@ -215,24 +215,30 @@ def process_molecules() -> list:
         logger.error("No compound files found. Run fetch.py first.")
         return []
 
-    entity_files = list(COMPOUNDS_DIR.glob("*.json"))
+    # Sorted, so the result doesn't depend on filesystem listing order
+    entity_files = sorted(COMPOUNDS_DIR.glob("*.json"))
     if not entity_files:
         logger.error("No entity detail files found. Run fetch.py first.")
         return []
 
+    # The same molecule appears in many entity files, not always with the
+    # same detail; keep the copy with the most odor notes for each id
+    by_id: dict = {}
     for entity_file in entity_files:
         entity_data = load_json(entity_file)
         if not entity_data:
             continue
 
-        molecules = entity_data.get('molecules', [])
-        for mol in molecules:
+        for mol in entity_data.get('molecules', []):
             pubchem_id = mol.get('pubchem_id')
-            if not pubchem_id or pubchem_id in seen_ids:
+            if not pubchem_id:
                 continue
-            seen_ids.add(pubchem_id)
-            compounds.append(_process_single_molecule(mol))
+            compound = _process_single_molecule(mol)
+            current = by_id.get(pubchem_id)
+            if current is None or len(compound['odor_notes']) > len(current['odor_notes']):
+                by_id[pubchem_id] = compound
 
+    compounds = list(by_id.values())
     logger.info(f"Processed {len(compounds)} unique compounds from {len(entity_files)} entity files")
     return compounds
 
