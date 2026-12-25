@@ -39,7 +39,9 @@ Neo4j-*.txt
 # IDE
 .idea/
 .vscode/
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/skills/
 *.swp
 *.swo
 *.sublime-project
@@ -107,3 +109,10 @@ dmypy.json
 # Docker
 *.tar
 docker-compose.override.yml
+
+# Secrets, logs and local agent files
+*.p8
+.vercel/
+CLAUDE.local.md
+.codex/
+.playwright-mcp/
